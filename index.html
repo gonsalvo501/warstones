@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WARSTONES — Campaña Histórica</title>
+  <meta name="description" content="Juego de estrategia táctica histórica estilo Skystones con 60 fichas militares reales, 6 capítulos y 60 niveles." />
+  <meta name="theme-color" content="#14161a" />
+  <meta property="og:title" content="WARSTONES — Campaña Histórica" />
+  <meta property="og:description" content="60 fichas históricas con fotos reales, 6 capítulos y 60 niveles de estrategia táctica." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="warroom-bg" aria-hidden="true">
+    <svg class="topo-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="grid-pat" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(210,216,224,0.045)" stroke-width="1"/>
+        </pattern>
+        <pattern id="steel-grain" width="6" height="6" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="6" y2="6" stroke="rgba(255,255,255,0.018)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="1600" height="900" fill="url(#grid-pat)"/>
+      <rect width="1600" height="900" fill="url(#steel-grain)"/>
+      <g fill="none" stroke="rgba(200,206,214,0.06)" stroke-width="1.3">
+        <path d="M-60,210 C180,140 310,260 520,200 C740,140 880,70 1120,150 C1340,220 1480,120 1660,180"/>
+        <path d="M-60,275 C210,210 340,320 550,250 C770,185 920,130 1160,210 C1380,280 1500,190 1660,245"/>
+        <path d="M-60,650 C200,590 360,720 600,660 C830,600 1010,740 1260,670 C1420,625 1530,690 1660,650"/>
+        <path d="M-60,725 C220,670 390,790 640,730 C870,675 1040,805 1300,740 C1460,700 1560,750 1660,720"/>
+        <ellipse cx="260" cy="460" rx="190" ry="120" stroke-dasharray="6 6"/>
+        <ellipse cx="1360" cy="430" rx="220" ry="145" stroke-dasharray="8 5"/>
+      </g>
+      <g transform="translate(800 450)" stroke="rgba(215,220,226,0.055)" fill="none">
+        <circle r="310" stroke-width="1.5"/>
+        <circle r="322" stroke-width="1" stroke-dasharray="3 9"/>
+        <line x1="-350" y1="0" x2="350" y2="0" stroke-width="1"/>
+        <line x1="0" y1="-350" x2="0" y2="350" stroke-width="1"/>
+      </g>
+    </svg>
+    <div class="overhead-lamp"></div>
+  </div>
+
+  <section id="start-screen" class="start-screen" aria-label="Menú principal de Warstones">
+    <div class="start-console plate-cut">
+      <div class="modal-hazard"></div>
+      <div class="start-hazard-bot"></div>
+      <div class="plate-bolt tl"></div>
+      <div class="plate-bolt tr"></div>
+      <div class="plate-bolt bl"></div>
+      <div class="plate-bolt br"></div>
+
+      <div class="start-emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="start-steel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#b4bcc6"/>
+              <stop offset="45%" stop-color="#4d535c"/>
+              <stop offset="100%" stop-color="#191c20"/>
+            </linearGradient>
+            <linearGradient id="start-brass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#edd188"/>
+              <stop offset="100%" stop-color="#876628"/>
+            </linearGradient>
+          </defs>
+          <line x1="8" y1="56" x2="56" y2="8" stroke="#aeb6c0" stroke-width="3.4" stroke-linecap="square"/>
+          <line x1="56" y1="56" x2="8" y2="8" stroke="#aeb6c0" stroke-width="3.4" stroke-linecap="square"/>
+          <polygon points="32,5 54,14 51,42 32,59 13,42 10,14" fill="url(#start-steel)" stroke="#c5ccd6" stroke-width="2.2"/>
+          <polygon points="32,12 47,19 45,39 32,51 19,39 17,19" fill="#17191d" stroke="#646b76" stroke-width="1.4"/>
+          <polygon points="32,18 35.8,26.8 45.2,27.7 38,33.9 40.2,43 32,38.1 23.8,43 26,33.9 18.8,27.7 28.2,26.8" fill="url(#start-brass)"/>
+        </svg>
+      </div>
+
+      <h1 class="start-title">WARSTONES</h1>
+      <p class="start-subtitle">6 capítulos y 60 niveles de estrategia histórica</p>
+
+      <div class="career-strip">
+        <div class="career-stat">
+          <span class="career-k">Rango</span>
+          <strong id="start-rank">RECLUTA</strong>
+        </div>
+        <div class="career-stat">
+          <span class="career-k">Nivel</span>
+          <strong id="start-progress">1 / 60</strong>
+        </div>
+        <div class="career-stat">
+          <span class="career-k">Cartas</span>
+          <strong id="start-cards-count">6 / 60</strong>
+        </div>
+        <div class="career-stat">
+          <span class="career-k">Estrellas</span>
+          <strong id="start-stars">0 / 180</strong>
+        </div>
+      </div>
+
+      <div id="start-showcase" class="start-showcase" aria-hidden="true"></div>
+
+      <div class="start-menu-buttons">
+        <button id="btn-menu-start" class="menu-btn menu-btn-primary">
+          <svg class="ui-ico" viewBox="0 0 20 20"><polygon points="5,3 17,10 5,17" fill="currentColor"/></svg>
+          <span id="btn-menu-start-label">INICIO</span>
+        </button>
+        <button id="btn-menu-tutorial" class="menu-btn">
+          <svg class="ui-ico" viewBox="0 0 20 20"><rect x="3" y="2.5" width="14" height="15" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/><line x1="6.5" y1="7" x2="13.5" y2="7" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="10.5" x2="13.5" y2="10.5" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="14" x2="10.5" y2="14" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>TUTORIAL</span>
+        </button>
+        <button id="btn-menu-cards" class="menu-btn">
+          <svg class="ui-ico" viewBox="0 0 20 20"><path d="M10 2L17 5v5c0 4.5-3 7.3-7 8.5C6 17.3 3 14.5 3 10V5l7-3z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span id="btn-menu-cards-label">CARTAS (6/60)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div id="game-shell" class="app-shell hidden">
+    <header class="topbar plate-cut">
+      <div class="plate-bolt tl"></div>
+      <div class="plate-bolt tr"></div>
+      <div class="plate-bolt bl"></div>
+      <div class="plate-bolt br"></div>
+
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <defs>
+              <linearGradient id="crest-steel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9ca3ad"/>
+                <stop offset="45%" stop-color="#454a52"/>
+                <stop offset="100%" stop-color="#1b1e22"/>
+              </linearGradient>
+              <linearGradient id="crest-brass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e4c67a"/>
+                <stop offset="100%" stop-color="#876629"/>
+              </linearGradient>
+            </defs>
+            <line x1="7" y1="41" x2="41" y2="7" stroke="#9ea6b0" stroke-width="2.6" stroke-linecap="square"/>
+            <line x1="41" y1="41" x2="7" y2="7" stroke="#9ea6b0" stroke-width="2.6" stroke-linecap="square"/>
+            <polygon points="24,4 40,11 38,31 24,44 10,31 8,11" fill="url(#crest-steel)" stroke="#b8bfc9" stroke-width="2"/>
+            <polygon points="24,9 35,14 33.5,29 24,38 14.5,29 13,14" fill="#181a1e" stroke="#626872" stroke-width="1.2"/>
+            <polygon points="24,13 26.8,19.8 34,20.5 28.5,25.2 30.2,32.2 24,28.5 17.8,32.2 19.5,25.2 14,20.5 21.2,19.8" fill="url(#crest-brass)"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>WARSTONES</h1>
+          <span class="brand-sub" id="topbar-rank">Recluta (6/60 cartas)</span>
+        </div>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Menú principal">
+        <button id="btn-back-menu" class="nav-btn" title="Volver al menú de inicio">
+          <svg class="ui-ico" viewBox="0 0 20 20"><path d="M3 9.5L10 3.5l7 6V17h-4.5v-4.5h-5V17H3V9.5z" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+          <span>Menú</span>
+        </button>
+        <button id="btn-levels" class="nav-btn accent-btn" title="Mapa de los 60 niveles">
+          <svg class="ui-ico" viewBox="0 0 20 20"><polygon points="10,2 12.4,7.2 18,7.9 13.8,11.8 14.9,17.4 10,14.6 5.1,17.4 6.2,11.8 2,7.9 7.6,7.2" fill="currentColor"/></svg>
+          <span>Niveles</span>
+        </button>
+        <button id="btn-arsenal" class="nav-btn" title="Archivo de cartas">
+          <svg class="ui-ico" viewBox="0 0 20 20"><path d="M10 2L17 5v5c0 4.5-3 7.3-7 8.5C6 17.3 3 14.5 3 10V5l7-3z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span id="nav-cards-label">Cartas</span>
+        </button>
+        <button id="btn-rules" class="nav-btn" title="Tutorial y reglas">
+          <svg class="ui-ico" viewBox="0 0 20 20"><rect x="3" y="2.5" width="14" height="15" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/><line x1="6.5" y1="7" x2="13.5" y2="7" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="10.5" x2="13.5" y2="10.5" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="14" x2="10.5" y2="14" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Tutorial</span>
+        </button>
+        <button id="btn-sound" class="nav-btn icon-only" title="Activar o silenciar audio" aria-label="Sonido">
+          <svg class="ui-ico" viewBox="0 0 20 20"><polygon points="3,7.5 7,7.5 11.5,3.8 11.5,16.2 7,12.5 3,12.5" fill="currentColor"/><path d="M14 6.5a4.8 4.8 0 010 7M16.2 4.2a8 8 0 010 11.6" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="arena">
+      <aside id="player-panel" class="hand-panel player-panel plate-cut">
+        <div class="panel-stripe allied"></div>
+        <div class="panel-header">
+          <div class="faction-badge allied">
+            <span class="faction-chevron"></span>
+            <div>
+              <h2 id="p1-name">COMANDO ALIADO</h2>
+              <small id="p1-subtitle">Escuadrón asignado (máx. 1 Comandante)</small>
+            </div>
+          </div>
+          <div class="score-pill allied" id="score-player" title="Casillas controladas">0</div>
+        </div>
+
+        <div id="player-hand" class="hand-grid" aria-label="Fichas del Comando Aliado"></div>
+
+        <div id="unit-inspector" class="unit-inspector">
+          <div class="inspector-empty">Selecciona una ficha para desplegarla o pulsa cualquier pieza del tablero para ver su ficha.</div>
+        </div>
+      </aside>
+
+      <section class="board-stage">
+        <div class="hud-strip">
+          <div class="mission-tag">
+            <span class="tag-label" id="mode-badge">Nivel 01 (CAPÍTULO I)</span>
+            <span class="mission-name" id="mission-title">Desembarco en Lindisfarne</span>
+          </div>
+
+          <div id="turn-banner" class="turn-banner turn-player">
+            <span class="turn-pulse"></span>
+            <span id="turn-text">TU TURNO</span>
+          </div>
+
+          <div class="hud-controls">
+            <button id="btn-change-squad" class="small-btn" title="Cambiar las fichas de tu escuadrón">
+              <svg class="ui-ico-sm" viewBox="0 0 16 16"><rect x="2" y="2.5" width="5" height="5" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="9" y="2.5" width="5" height="5" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="2" y="9" width="5" height="5" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="9" y="9" width="5" height="5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+              <span>Escuadrón</span>
+            </button>
+            <button id="btn-restart" class="small-btn" title="Reintentar este nivel">
+              <svg class="ui-ico-sm" viewBox="0 0 16 16"><path d="M13 8a5 5 0 11-1.3-3.4M13 2.5v3h-3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="square"/></svg>
+              <span>Reintentar</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="level-modifiers" class="level-modifiers"></div>
+
+        <div class="board-bezel">
+          <div class="bezel-hazard top-hazard" aria-hidden="true"></div>
+          <div class="bezel-hazard bot-hazard" aria-hidden="true"></div>
+          <div class="bezel-rivet tl"></div>
+          <div class="bezel-rivet tr"></div>
+          <div class="bezel-rivet bl"></div>
+          <div class="bezel-rivet br"></div>
+          <span class="bezel-stamp tl-stamp" id="board-stamp-tl">NV-01 / CAMPO ABIERTO 3×3</span>
+
+          <div class="radar-bg" aria-hidden="true"></div>
+          <div id="board" class="board grid-3" role="grid" aria-label="Tablero táctico Warstones"></div>
+          <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+        </div>
+
+        <div class="radio-ticker" role="status" aria-live="polite">
+          <span class="radio-tag">RADIO</span>
+          <span id="radio-message">Selecciona una ficha y colócala en una casilla libre.</span>
+        </div>
+      </section>
+
+      <aside id="enemy-panel" class="hand-panel enemy-panel plate-cut">
+        <div class="panel-stripe axis"></div>
+        <div class="panel-header">
+          <div class="faction-badge axis">
+            <span class="faction-chevron"></span>
+            <div>
+              <h2 id="p2-name">FUERZA HOSTIL</h2>
+              <small id="p2-subtitle">IA Recluta</small>
+            </div>
+          </div>
+          <div class="score-pill axis" id="score-enemy" title="Casillas controladas">0</div>
+        </div>
+
+        <div id="enemy-hand" class="hand-grid" aria-label="Fichas de la División Carmesí"></div>
+
+        <div class="tactical-tip-box">
+          <div class="tip-title">NOTA TÁCTICA</div>
+          <p id="tactical-tip">Apoya los bordes sin pinchos contra las paredes del tablero o un búnker.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card result-card plate-cut">
+      <div class="modal-hazard"></div>
+      <div class="plate-bolt tl"></div>
+      <div class="plate-bolt tr"></div>
+      <div class="plate-bolt bl"></div>
+      <div class="plate-bolt br"></div>
+
+      <div id="result-emblem" class="result-emblem">
+        <svg viewBox="0 0 36 36"><polygon points="18,3 22,13 33,14 24.5,21 27,32 18,26 9,32 11.5,21 3,14 14,13" fill="currentColor"/></svg>
+      </div>
+      <div id="result-stars" class="result-stars hidden"></div>
+      <h2 id="result-title">NIVEL SUPERADO</h2>
+      <p id="result-subtitle">Sector asegurado.</p>
+
+      <div class="result-scoreboard">
+        <div class="res-box allied">
+          <span class="res-label" id="res-p1-label">Aliados</span>
+          <strong id="res-p1-score">5</strong>
+        </div>
+        <span class="res-vs">VS</span>
+        <div class="res-box axis">
+          <span class="res-label" id="res-p2-label">Hostil</span>
+          <strong id="res-p2-score">4</strong>
+        </div>
+      </div>
+
+      <div id="result-reward" class="result-reward hidden">
+        <div class="reward-header">BOTÍN DESBLOQUEADO</div>
+        <div id="reward-units" class="reward-units"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-result-next" class="accent-btn hidden">Siguiente Nivel</button>
+        <button id="btn-result-squad" class="secondary-btn">Cambiar Escuadrón</button>
+        <button id="btn-result-rematch" class="primary-btn">Reintentar Nivel</button>
+        <button id="btn-result-levels" class="secondary-btn">Mapa de Niveles</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-levels" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="levels-title">
+    <div class="modal-card xl-card plate-cut">
+      <div class="modal-hazard"></div>
+      <div class="plate-bolt tl"></div>
+      <div class="plate-bolt tr"></div>
+      <div class="modal-head">
+        <div>
+          <h2 id="levels-title">MAPA DE OPERACIONES</h2>
+          <p class="modal-desc">60 niveles en 6 capítulos. Antes de cada batalla eliges tu mano con las cartas desbloqueadas (máx. 1 Figura Histórica hasta el nivel 15, y 2 desde el nivel 16).</p>
+        </div>
+        <button class="close-btn" data-close="modal-levels" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="levels-summary-bar">
+        <div class="levels-progress-info">
+          <span id="levels-rank-badge" class="rank-pill">RECLUTA</span>
+          <span id="levels-cleared-text">0 / 60 niveles</span>
+          <span id="levels-stars-text">0 / 180 ★</span>
+          <span id="levels-cards-text">6 / 60 cartas</span>
+        </div>
+        <button id="btn-continue-level" class="accent-btn">Jugar Nivel 1</button>
+      </div>
+
+      <div id="chapter-tabs" class="chapter-tabs"></div>
+      <div id="chapter-banner" class="chapter-banner"></div>
+      <div id="levels-grid" class="levels-grid"></div>
+    </div>
+  </div>
+
+  <div id="modal-arsenal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="arsenal-title">
+    <div class="modal-card xl-card plate-cut">
+      <div class="modal-hazard"></div>
+      <div class="plate-bolt tl"></div>
+      <div class="plate-bolt tr"></div>
+      <div class="modal-head">
+        <div>
+          <h2 id="arsenal-title">CARTAS DEL JUEGO</h2>
+          <p class="modal-desc">Colección completa de las 60 cartas históricas. Al superar niveles desbloqueas nuevas cartas para elegirlas en tu escuadrón.</p>
+        </div>
+        <button class="close-btn" data-close="modal-arsenal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="arsenal-toolbar">
+        <div class="deck-status">
+          <span>Desbloqueadas: <strong id="collection-count">6</strong> / 60</span>
+        </div>
+        <div class="arsenal-search-wrap">
+          <svg class="search-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="10.6" y1="10.6" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="1.8"/></svg>
+          <input id="arsenal-search" type="search" class="arsenal-search" placeholder="Buscar carta desbloqueada..." autocomplete="off" />
+        </div>
+        <div class="arsenal-filters" id="arsenal-filters">
+          <button type="button" data-filter="all" class="filter-btn active">Todas (60)</button>
+          <button type="button" data-filter="commander" class="filter-btn">Comandantes (20)</button>
+          <button type="button" data-filter="machine" class="filter-btn">Máquinas (20)</button>
+          <button type="button" data-filter="regiment" class="filter-btn">Unidades (20)</button>
+        </div>
+        <div class="arsenal-btns">
+          <button id="btn-filter-unlocked" class="small-btn">Solo Desbloqueadas</button>
+          <button id="btn-reset-progress" class="small-btn danger-btn">Reiniciar Campaña</button>
+        </div>
+      </div>
+
+      <div id="arsenal-grid" class="arsenal-grid"></div>
+      <div id="collection-detail" class="collection-detail hidden"></div>
+
+      <div class="modal-actions">
+        <button class="primary-btn" data-close="modal-arsenal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-rules" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <div class="modal-card plate-cut">
+      <div class="modal-hazard"></div>
+      <div class="plate-bolt tl"></div>
+      <div class="plate-bolt tr"></div>
+      <div class="modal-head">
+        <div>
+          <h2 id="rules-title">TUTORIAL DE COMBATE</h2>
+          <p class="modal-desc">Reglas básicas para superar los 60 niveles de la campaña.</p>
+        </div>
+        <button class="close-btn" data-close="modal-rules" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="tutorial-demo" id="tutorial-demo"></div>
+
+      <div class="rules-content">
+        <div class="rule-item">
+          <h3>Pinchos de acero y captura</h3>
+          <p>Cada ficha muestra de 0 a 4 pinchos en cada lado. Colócala junto a una ficha rival: si tus pinchos superan a los suyos en el borde que se toca, la capturas para tu bando.</p>
+        </div>
+        <div class="rule-item">
+          <h3>Elección de mano y Figuras Históricas</h3>
+          <p>Antes de cada nivel eliges tu escuadrón entre tus cartas desbloqueadas. Solo puedes llevar 1 Figura Histórica por batalla en los niveles 1 a 15, y hasta 2 a partir del nivel 16.</p>
+        </div>
+        <div class="rule-item">
+          <h3>Condiciones especiales</h3>
+          <p>A medida que avanzas aparecen Búnkeres, tableros 4×4 y 5×5, Niebla de Guerra (mano rival oculta), capturas en Cadena y Jefes al Mejor de 3 rondas cada 10 niveles.</p>
+        </div>
+        <div class="rule-item">
+          <h3>Estrellas y rango</h3>
+          <p>Ganar por mayor margen otorga hasta 3 estrellas por nivel y te asciende desde Recluta hasta Mariscal Supremo.</p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="primary-btn" data-close="modal-rules">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-squad" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="squad-title">
+    <div class="modal-card xl-card plate-cut">
+      <div class="modal-hazard"></div>
+      <div class="plate-bolt tl"></div>
+      <div class="plate-bolt tr"></div>
+      <div class="modal-head">
+        <div>
+          <h2 id="squad-title">SELECCIÓN DE ESCUADRÓN</h2>
+          <p class="modal-desc" id="squad-subtitle">Elige las fichas desbloqueadas para este nivel.</p>
+        </div>
+        <button class="close-btn" data-close="modal-squad" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="squad-status-bar">
+        <div class="squad-counters">
+          <span class="squad-pill" id="squad-count-pill">Mano: <strong>0 / 5</strong></span>
+          <span class="squad-pill cmd-pill" id="squad-cmd-pill">Figuras Históricas: <strong>0 / 1</strong></span>
+          <span class="squad-pill enemy-pill" id="squad-level-pill">3×3 · Recluta</span>
+        </div>
+        <div class="squad-quick-actions">
+          <button type="button" id="btn-squad-auto" class="small-btn">Auto-rellenar</button>
+          <button type="button" id="btn-squad-clear" class="small-btn">Vaciar</button>
+        </div>
+      </div>
+
+      <div id="squad-feedback" class="squad-feedback hidden" role="status" aria-live="polite"></div>
+
+      <div class="squad-selected-wrap">
+        <div class="squad-section-label">MANO SELECCIONADA (PULSA UNA FICHA PARA QUITARLA)</div>
+        <div id="squad-selected-strip" class="squad-selected-strip"></div>
+      </div>
+
+      <div class="squad-pool-toolbar">
+        <div class="squad-section-label">TUS CARTAS DESBLOQUEADAS</div>
+        <div class="arsenal-filters" id="squad-filters">
+          <button type="button" data-filter="all" class="filter-btn active">Todas</button>
+          <button type="button" data-filter="commander" class="filter-btn">Figuras Históricas</button>
+          <button type="button" data-filter="machine" class="filter-btn">Máquinas</button>
+          <button type="button" data-filter="regiment" class="filter-btn">Unidades</button>
+        </div>
+      </div>
+
+      <div id="squad-pool-grid" class="arsenal-grid squad-pool-grid"></div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-squad-cancel" class="secondary-btn">Cancelar</button>
+        <button type="button" id="btn-squad-deploy" class="accent-btn">Desplegar en Combate</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/units.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
