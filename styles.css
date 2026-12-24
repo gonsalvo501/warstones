@@ -1274,6 +1274,11 @@ body {
   --blade-light: #e5edf3;
   --blade-mid: #7ca9cc;
   --blade-dark: #253d52;
+  --sp-len: 17px;
+  --sp-w: 15px;
+  --sp-inset: 14px;
+  --sp-gap: 5px;
+  --sp-gap-4: 3px;
 
   position: relative;
   width: 100%;
@@ -1289,45 +1294,32 @@ body {
 }
 
 .warstone.compact {
+  --sp-len: 12px;
+  --sp-w: 11px;
+  --sp-inset: 11px;
+  --sp-gap: 3px;
+  --sp-gap-4: 2px;
   max-width: 118px;
   max-height: 118px;
-  padding: 13px;
+  padding: 12px;
 }
 
 .board.grid-4 .warstone {
+  --sp-len: 12px;
+  --sp-w: 11px;
+  --sp-inset: 10px;
+  --sp-gap: 2.5px;
+  --sp-gap-4: 2px;
   padding: 11px;
 }
 
 .board.grid-5 .warstone {
+  --sp-len: 10px;
+  --sp-w: 9px;
+  --sp-inset: 8px;
+  --sp-gap: 2px;
+  --sp-gap-4: 1.5px;
   padding: 9px;
-}
-
-.board.grid-5 .spikes-top,
-.board.grid-5 .spikes-bottom {
-  left: 7px;
-  right: 7px;
-  height: 10px;
-  gap: 2px;
-}
-
-.board.grid-5 .spikes-left,
-.board.grid-5 .spikes-right {
-  top: 7px;
-  bottom: 7px;
-  width: 10px;
-  gap: 2px;
-}
-
-.board.grid-5 .spikes-top .spike,
-.board.grid-5 .spikes-bottom .spike {
-  width: 9px;
-  height: 10px;
-}
-
-.board.grid-5 .spikes-left .spike,
-.board.grid-5 .spikes-right .spike {
-  width: 10px;
-  height: 9px;
 }
 
 .hand-grid.dense {
@@ -1339,21 +1331,14 @@ body {
 }
 
 .hand-grid.dense .warstone.compact {
+  --sp-len: 9px;
+  --sp-w: 8px;
+  --sp-inset: 8px;
+  --sp-gap: 2px;
+  --sp-gap-4: 1.5px;
   max-width: 86px;
   max-height: 86px;
   padding: 9px;
-}
-
-.hand-grid.dense .spikes-top .spike,
-.hand-grid.dense .spikes-bottom .spike {
-  width: 8px;
-  height: 9px;
-}
-
-.hand-grid.dense .spikes-left .spike,
-.hand-grid.dense .spikes-right .spike {
-  width: 9px;
-  height: 8px;
 }
 
 .hand-grid.dense .hand-label {
@@ -1503,72 +1488,53 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: var(--sp-gap);
   z-index: 3;
   pointer-events: none;
 }
 
 .spikes.count-4 {
-  gap: 3px;
+  gap: var(--sp-gap-4);
 }
 
-.spikes-top { top: 0; left: 14px; right: 14px; height: 17px; flex-direction: row; }
-.spikes-bottom { bottom: 0; left: 14px; right: 14px; height: 17px; flex-direction: row; }
-.spikes-left { left: 0; top: 14px; bottom: 14px; width: 17px; flex-direction: column; }
-.spikes-right { right: 0; top: 14px; bottom: 14px; width: 17px; flex-direction: column; }
+.spikes-top { top: 0; left: var(--sp-inset); right: var(--sp-inset); height: var(--sp-len); flex-direction: row; }
+.spikes-bottom { bottom: 0; left: var(--sp-inset); right: var(--sp-inset); height: var(--sp-len); flex-direction: row; }
+.spikes-left { left: 0; top: var(--sp-inset); bottom: var(--sp-inset); width: var(--sp-len); flex-direction: column; }
+.spikes-right { right: 0; top: var(--sp-inset); bottom: var(--sp-inset); width: var(--sp-len); flex-direction: column; }
 
 .spike {
   display: block;
+  flex-shrink: 0;
   filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 2px var(--unit-glow));
 }
 
 .spikes-top .spike {
-  width: 15px;
-  height: 17px;
+  width: var(--sp-w);
+  height: var(--sp-len);
   background: linear-gradient(90deg, var(--blade-light) 0%, var(--blade-mid) 49%, var(--blade-dark) 51%, var(--blade-mid) 100%);
   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
 }
 
 .spikes-bottom .spike {
-  width: 15px;
-  height: 17px;
+  width: var(--sp-w);
+  height: var(--sp-len);
   background: linear-gradient(90deg, var(--blade-light) 0%, var(--blade-mid) 49%, var(--blade-dark) 51%, var(--blade-mid) 100%);
   clip-path: polygon(50% 100%, 0% 0%, 100% 0%);
 }
 
 .spikes-left .spike {
-  width: 17px;
-  height: 15px;
+  width: var(--sp-len);
+  height: var(--sp-w);
   background: linear-gradient(180deg, var(--blade-light) 0%, var(--blade-mid) 49%, var(--blade-dark) 51%, var(--blade-mid) 100%);
   clip-path: polygon(0% 50%, 100% 0%, 100% 100%);
 }
 
 .spikes-right .spike {
-  width: 17px;
-  height: 15px;
+  width: var(--sp-len);
+  height: var(--sp-w);
   background: linear-gradient(180deg, var(--blade-light) 0%, var(--blade-mid) 49%, var(--blade-dark) 51%, var(--blade-mid) 100%);
   clip-path: polygon(100% 50%, 0% 0%, 0% 100%);
 }
-
-.warstone.compact .spikes-top,
-.warstone.compact .spikes-bottom { left: 11px; right: 11px; height: 13px; gap: 3px; }
-.warstone.compact .spikes-left,
-.warstone.compact .spikes-right { top: 11px; bottom: 11px; width: 13px; gap: 3px; }
-
-.warstone.compact .spikes-top .spike,
-.warstone.compact .spikes-bottom .spike,
-.board.grid-4 .spikes-top .spike,
-.board.grid-4 .spikes-bottom .spike { width: 12px; height: 13px; }
-
-.warstone.compact .spikes-left .spike,
-.warstone.compact .spikes-right .spike,
-.board.grid-4 .spikes-left .spike,
-.board.grid-4 .spikes-right .spike { width: 13px; height: 12px; }
-
-.board.grid-4 .spikes-top,
-.board.grid-4 .spikes-bottom { left: 10px; right: 10px; height: 12px; gap: 2.5px; }
-.board.grid-4 .spikes-left,
-.board.grid-4 .spikes-right { top: 10px; bottom: 10px; width: 12px; gap: 2.5px; }
 
 .warstone.just-placed {
   animation: stoneSlam 0.34s cubic-bezier(0.22, 1.28, 0.36, 1);
@@ -2416,37 +2382,14 @@ body {
 }
 
 .squad-slot .warstone.compact {
+  --sp-len: 8px;
+  --sp-w: 7px;
+  --sp-inset: 8px;
+  --sp-gap: 2px;
+  --sp-gap-4: 1.5px;
   max-width: 68px;
   max-height: 68px;
   padding: 8px;
-}
-
-.squad-slot .spikes-top,
-.squad-slot .spikes-bottom {
-  left: 7px;
-  right: 7px;
-  height: 9px;
-  gap: 2px;
-}
-
-.squad-slot .spikes-left,
-.squad-slot .spikes-right {
-  top: 7px;
-  bottom: 7px;
-  width: 9px;
-  gap: 2px;
-}
-
-.squad-slot .spikes-top .spike,
-.squad-slot .spikes-bottom .spike {
-  width: 7px;
-  height: 9px;
-}
-
-.squad-slot .spikes-left .spike,
-.squad-slot .spikes-right .spike {
-  width: 9px;
-  height: 7px;
 }
 
 .squad-slot-name {
@@ -2602,77 +2545,402 @@ body {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 680px) {
   .start-screen {
-    padding: 12px 10px;
+    padding: 10px 8px;
+    align-items: flex-start;
   }
   .start-console {
-    padding: 26px 14px 22px;
+    padding: 24px 12px 18px;
+    margin: auto 0;
+  }
+  .start-emblem {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 10px;
   }
   .start-title {
-    font-size: 2.2rem;
+    font-size: 2.15rem;
     letter-spacing: 0.14em;
   }
-  .start-showcase {
+  .start-subtitle {
+    font-size: 0.84rem;
+    margin-bottom: 14px;
+  }
+  .career-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    padding: 10px 8px;
+    padding: 10px;
+    margin-bottom: 14px;
+  }
+  .start-showcase {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding: 10px 6px;
+    margin-bottom: 16px;
+    overflow: hidden;
   }
   .showcase-card {
-    width: 78px;
+    width: 100%;
+    min-width: 0;
   }
   .showcase-card .warstone.compact {
-    max-width: 72px;
-    max-height: 72px;
-    padding: 8px;
+    --sp-len: 6px;
+    --sp-w: 5.5px;
+    --sp-inset: 6px;
+    --sp-gap: 1.5px;
+    --sp-gap-4: 1px;
+    max-width: 56px;
+    max-height: 56px;
+    padding: 6px;
+  }
+  .showcase-card .hand-label {
+    font-size: 0.54rem;
+    letter-spacing: 0.02em;
   }
   .start-menu-buttons {
     flex-direction: column;
     align-items: stretch;
+    gap: 8px;
   }
   .menu-btn,
   .menu-btn-primary {
     min-width: 0;
     width: 100%;
+    padding: 12px 14px;
   }
+
+  /* Pantallas de batalla en móvil */
   .app-shell {
-    padding: 8px 10px;
+    padding: 8px 8px 18px;
+    gap: 8px;
   }
   .topbar {
     flex-direction: column;
     align-items: stretch;
     padding: 10px 12px;
+    gap: 8px;
+  }
+  .brand {
+    padding-right: 42px;
+  }
+  .brand-emblem {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-text h1 {
+    font-size: 1.3rem;
   }
   .topbar-actions {
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 0.95fr);
+    gap: 5px;
+  }
+  .topbar-actions .icon-only {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
   }
   .nav-btn {
-    padding: 7px 9px;
-    font-size: 0.78rem;
+    padding: 7px 3px;
+    font-size: 0.66rem;
+    justify-content: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .nav-btn .ui-ico {
+    width: 12px;
+    height: 12px;
   }
   .hud-strip {
     flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mission-tag {
+    width: 100%;
+  }
+  .mission-name {
+    font-size: 0.96rem;
+  }
+  .turn-banner {
+    font-size: 0.78rem;
+    padding: 5px 10px;
+  }
+  .hud-controls {
+    margin-left: auto;
+  }
+  .hud-controls .small-btn {
+    padding: 5px 8px;
+    font-size: 0.72rem;
   }
   .board-bezel {
-    padding: 16px 12px;
+    padding: 22px 10px 14px;
+  }
+  .bezel-stamp {
+    top: 10px;
+    left: 26px;
+    font-size: 0.52rem;
+  }
+  .board.grid-3 {
+    gap: 6px;
+  }
+  .board.grid-4 {
+    gap: 5px;
+  }
+  .board.grid-5 {
+    gap: 4px;
+  }
+  .board.grid-3 .warstone {
+    --sp-len: 12px;
+    --sp-w: 11px;
+    --sp-inset: 11px;
+    --sp-gap: 3px;
+    --sp-gap-4: 2px;
+    padding: 12px;
+  }
+  .board.grid-4 .warstone {
+    --sp-len: 9px;
+    --sp-w: 8px;
+    --sp-inset: 8px;
+    --sp-gap: 2px;
+    --sp-gap-4: 1.5px;
+    padding: 9px;
+  }
+  .board.grid-5 .warstone {
+    --sp-len: 7px;
+    --sp-w: 6px;
+    --sp-inset: 6px;
+    --sp-gap: 1.5px;
+    --sp-gap-4: 1px;
+    padding: 7px;
+  }
+  .hand-panel {
+    padding: 12px 10px;
+  }
+  .hand-grid,
+  .hand-grid.dense {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+  .hand-slot .warstone.compact {
+    --sp-len: 9px;
+    --sp-w: 8px;
+    --sp-inset: 8px;
+    --sp-gap: 2px;
+    --sp-gap-4: 1.5px;
+    max-width: 84px;
+    max-height: 84px;
+    padding: 9px;
+  }
+  .hand-label {
+    font-size: 0.66rem;
+  }
+  .radio-ticker {
+    padding: 7px 10px;
+    font-size: 0.76rem;
+  }
+
+  /* Modales como hoja completa limpia en móvil (sin doble scroll ni cortes) */
+  .modal-backdrop {
+    padding: 0;
+    align-items: stretch;
   }
   .modal-card {
-    padding: 18px 14px 16px;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    clip-path: none;
+    border-left: 0;
+    border-right: 0;
+    padding: 16px 12px 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
-  .squad-pool-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-height: 240px;
+  .modal-card.result-card {
+    height: auto;
+    max-height: 92dvh;
+    margin: auto 12px;
+    border: 2px solid #5c636e;
+    padding: 20px 16px 18px;
+  }
+  .modal-head {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+  .modal-head h2 {
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+  }
+  .modal-desc {
+    font-size: 0.76rem;
+  }
+  .modal-actions {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(22, 24, 28, 0.94) 0%, #14161a 35%);
+    margin: auto -12px 0;
+    padding: 10px 12px 14px;
+    z-index: 25;
+    border-top: 1px solid #454b54;
+    flex-wrap: nowrap;
+  }
+  .modal-actions button {
+    flex: 1;
+    padding: 10px 10px;
+    font-size: 0.82rem;
+  }
+  #btn-squad-cancel {
+    flex: 0 0 auto;
+    padding: 10px 14px;
+  }
+  .arsenal-filters {
+    gap: 5px;
+  }
+  .filter-btn {
+    padding: 5px 8px;
+    font-size: 0.68rem;
+  }
+  .modal-card.result-card .modal-actions {
+    position: static;
+    margin: 16px 0 0;
+    padding: 12px 0 0;
+    background: none;
+    flex-wrap: wrap;
+  }
+
+  /* Selector de escuadrón en móvil */
+  .squad-status-bar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .squad-counters {
+    gap: 5px;
+    width: 100%;
+  }
+  .squad-pill {
+    font-size: 0.7rem;
+    padding: 3px 7px;
+  }
+  .squad-quick-actions {
+    width: 100%;
+  }
+  .squad-quick-actions .small-btn {
+    flex: 1;
+    justify-content: center;
+  }
+  .squad-selected-wrap {
+    padding: 8px 8px 10px;
+    margin-bottom: 10px;
+  }
+  .squad-selected-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
   }
   .squad-slot {
-    width: 70px;
-    min-height: 88px;
+    width: 100%;
+    min-height: 78px;
+    padding: 5px 3px 4px;
   }
-  .career-strip {
+  .squad-slot .warstone.compact {
+    --sp-len: 6px;
+    --sp-w: 5.5px;
+    --sp-inset: 6px;
+    --sp-gap: 1.5px;
+    --sp-gap-4: 1px;
+    max-width: 54px;
+    max-height: 54px;
+    padding: 6px;
+  }
+  .squad-slot-name {
+    font-size: 0.54rem;
+  }
+  .squad-pool-toolbar {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .squad-pool-grid {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+    padding-bottom: 14px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .squad-pool-grid .arsenal-item,
+  .arsenal-grid .arsenal-item {
+    padding: 24px 6px 8px;
+  }
+  .squad-pool-grid .warstone.compact,
+  .arsenal-grid .warstone.compact {
+    --sp-len: 10px;
+    --sp-w: 9px;
+    --sp-inset: 9px;
+    --sp-gap: 2.5px;
+    --sp-gap-4: 1.5px;
+    max-width: 102px;
+    max-height: 102px;
+    padding: 10px;
+  }
+
+  /* Mapa de niveles, Colección y Tutorial en móvil */
+  .levels-summary-bar {
+    padding: 10px;
+    gap: 8px;
+  }
+  .levels-summary-bar .accent-btn {
+    width: 100%;
   }
   .chapter-tabs {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .levels-grid {
+    grid-template-columns: 1fr;
+    padding-bottom: 16px;
+  }
+  .arsenal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-bottom: 14px;
+  }
+  .arsenal-search-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+  .tutorial-demo {
+    padding: 10px 8px;
+    gap: 8px;
+  }
+  .demo-unit {
+    width: 88px;
+  }
+  .demo-unit .warstone.compact {
+    --sp-len: 8px;
+    --sp-w: 7px;
+    --sp-inset: 8px;
+    --sp-gap: 2px;
+    --sp-gap-4: 1.5px;
+    max-width: 74px;
+    max-height: 74px;
+    padding: 8px;
+  }
+  .demo-clash-badge {
+    font-size: 0.78rem;
+    padding: 3px 6px;
+  }
+  .demo-clash-sub {
+    font-size: 0.66rem;
   }
 }
 
