@@ -3876,6 +3876,7 @@ button,
   padding: 6px 10px;
   background: #1c222a;
   border: 1px solid var(--brass-bright);
+  flex-wrap: wrap;
 }
 
 .online-code-pill strong {
@@ -3883,21 +3884,34 @@ button,
   font-size: 1rem;
   letter-spacing: 0.12em;
   color: #f7e1a0;
+  white-space: nowrap;
 }
 
 .online-ready-box {
-  margin-top: 6px;
-  padding: 10px;
-  background: rgba(62, 105, 140, 0.16);
-  border: 1px solid var(--allied-bright);
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  background: rgba(62, 105, 140, 0.22);
+  border: 1.5px solid var(--allied-bright);
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .online-ready-summary {
-  font-size: 0.78rem;
-  color: #dcebf8;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #e4f1fc;
+}
+
+@media (max-width: 1160px) {
+  .arena.local-p2-turn .enemy-panel {
+    order: 2;
+  }
+  .arena.local-p2-turn .player-panel {
+    order: 3;
+  }
 }
 
 @media (max-width: 680px) {

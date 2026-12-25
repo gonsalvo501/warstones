@@ -10,7 +10,7 @@
   <meta property="og:description" content="60 fichas históricas con fotos reales, 6 capítulos y 60 niveles de estrategia táctica." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div class="warroom-bg" aria-hidden="true">
@@ -614,6 +614,11 @@
           Crea una sala para obtener un código corto o introduce el código de tu rival.
         </div>
 
+        <div id="online-ready-box" class="online-ready-box hidden">
+          <div id="online-ready-summary" class="online-ready-summary"></div>
+          <button type="button" id="btn-online-pick" class="accent-btn">Elegir Escuadrón y Marcar Listo</button>
+        </div>
+
         <div class="online-grid">
           <div class="online-box">
             <h3>Crear Sala (Anfitrión)</h3>
@@ -639,21 +644,18 @@
               <button type="button" id="btn-online-create" class="accent-btn">Crear Sala Online</button>
               <div id="online-code-pill" class="online-code-pill hidden">
                 <strong id="online-code-text">WAR-0000</strong>
-                <button type="button" id="btn-online-copy" class="small-btn">Copiar</button>
+                <button type="button" id="btn-online-copy" class="small-btn">Copiar código</button>
+                <button type="button" id="btn-online-copy-link" class="small-btn">Copiar enlace</button>
               </div>
             </div>
           </div>
 
           <div class="online-box">
             <h3>Unirse a Sala</h3>
-            <p class="online-hint">Pide a tu rival su código (ej. <strong>WAR-4821</strong>) y conéctate al instante desde móvil o PC.</p>
+            <p class="online-hint">Pide a tu rival su código (ej. <strong>WAR-4821</strong>) o abre su enlace directo.</p>
             <div class="online-join-row">
               <input type="text" id="online-join-input" class="war-input" placeholder="WAR-4821" maxlength="10" autocomplete="off" />
               <button type="button" id="btn-online-join" class="primary-btn">Unirse</button>
-            </div>
-            <div id="online-ready-box" class="online-ready-box hidden">
-              <div id="online-ready-summary" class="online-ready-summary"></div>
-              <button type="button" id="btn-online-pick" class="accent-btn">Elegir Escuadrón y Marcar Listo</button>
             </div>
           </div>
         </div>
@@ -665,11 +667,11 @@
     </div>
   </div>
 
-  <script src="js/units.js"></script>
-  <script src="js/levels.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/ai.js"></script>
-  <script src="js/online.js"></script>
-  <script src="js/game.js"></script>
+  <script src="js/units.js?v=3"></script>
+  <script src="js/levels.js?v=3"></script>
+  <script src="js/audio.js?v=3"></script>
+  <script src="js/ai.js?v=3"></script>
+  <script src="js/online.js?v=3"></script>
+  <script src="js/game.js?v=3"></script>
 </body>
 </html>

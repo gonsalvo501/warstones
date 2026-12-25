@@ -358,6 +358,7 @@ window.Warstones = window.Warstones || {};
     dom.onlineCodePill = byId('online-code-pill');
     dom.onlineCodeText = byId('online-code-text');
     dom.btnOnlineCopy = byId('btn-online-copy');
+    dom.btnOnlineCopyLink = byId('btn-online-copy-link');
     dom.onlineJoinInput = byId('online-join-input');
     dom.btnOnlineJoin = byId('btn-online-join');
     dom.onlineReadyBox = byId('online-ready-box');
@@ -703,6 +704,10 @@ window.Warstones = window.Warstones || {};
 
     dom.playerPanel.classList.toggle('active-turn', !state.gameOver && state.turn === 'player');
     dom.enemyPanel.classList.toggle('active-turn', !state.gameOver && state.turn === 'enemy');
+    const arenaEl = document.querySelector('.arena');
+    if (arenaEl) {
+      arenaEl.classList.toggle('local-p2-turn', state.mode === 'local1v1' && state.turn === 'enemy');
+    }
 
     dom.turnBanner.className = 'turn-banner';
     if (state.gameOver) {
@@ -2856,10 +2861,23 @@ window.Warstones = window.Warstones || {};
         navigator.clipboard.writeText(code).catch(() => {});
         dom.btnOnlineCopy.textContent = 'Copiado';
         setTimeout(() => {
-          dom.btnOnlineCopy.textContent = 'Copiar';
+          dom.btnOnlineCopy.textContent = 'Copiar código';
         }, 1200);
       }
     });
+
+    if (dom.btnOnlineCopyLink) {
+      dom.btnOnlineCopyLink.addEventListener('click', () => {
+        const url = W.online.getInviteUrl();
+        if (navigator.clipboard && url) {
+          navigator.clipboard.writeText(url).catch(() => {});
+          dom.btnOnlineCopyLink.textContent = 'Enlace copiado';
+          setTimeout(() => {
+            dom.btnOnlineCopyLink.textContent = 'Copiar enlace';
+          }, 1400);
+        }
+      });
+    }
 
     dom.btnOnlineJoin.addEventListener('click', async () => {
       W.audio.playSelect();
@@ -2967,6 +2985,23 @@ window.Warstones = window.Warstones || {};
     });
   }
 
+  function checkUrlRoomInvite() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const sala = params.get('sala');
+      if (sala) {
+        const code = W.normalizeRoomCode(sala);
+        if (code) {
+          openDuelModal('online');
+          dom.onlineJoinInput.value = code;
+          W.online.joinRoom(code).catch((err) => {
+            setOnlineStatus(err.message || 'No se pudo conectar a la sala.', 'error');
+          });
+        }
+      }
+    } catch (_) {}
+  }
+
   function init() {
     cacheDom();
     populateBoardSelects();
@@ -2974,6 +3009,7 @@ window.Warstones = window.Warstones || {};
     bindEvents();
     renderTutorialDemo();
     openStartMenu();
+    checkUrlRoomInvite();
   }
 
   document.addEventListener('DOMContentLoaded', init);
