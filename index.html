@@ -386,41 +386,57 @@
   </div>
 
   <div id="modal-squad" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="squad-title">
-    <div class="modal-card xl-card plate-cut">
+    <div class="modal-card xl-card squad-modal-card plate-cut">
       <div class="modal-head">
         <div>
           <h2 id="squad-title">SELECCIÓN DE ESCUADRÓN</h2>
-          <p class="modal-desc" id="squad-subtitle">Elige las fichas desbloqueadas para este nivel.</p>
+          <p class="modal-desc" id="squad-subtitle">Pulsa cualquier carta para añadirla o intercambiarla al instante.</p>
         </div>
         <button class="close-btn" data-close="modal-squad" aria-label="Cerrar"><svg class="ui-ico-sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2"/></svg></button>
       </div>
 
-      <div class="squad-status-bar">
-        <div class="squad-counters">
-          <span class="squad-pill" id="squad-count-pill">Mano: <strong>0 / 5</strong></span>
-          <span class="squad-pill cmd-pill" id="squad-cmd-pill">Figuras Históricas: <strong>0 / 1</strong></span>
-          <span class="squad-pill enemy-pill" id="squad-level-pill">3×3 (IA Recluta)</span>
-        </div>
-        <div class="squad-quick-actions">
-          <button type="button" id="btn-squad-auto" class="small-btn">Auto-rellenar</button>
-          <button type="button" id="btn-squad-clear" class="small-btn">Vaciar</button>
-        </div>
-      </div>
+      <div class="squad-cockpit">
+        <div class="squad-selected-wrap">
+          <div class="squad-hand-top">
+            <div class="squad-counters">
+              <span class="squad-pill" id="squad-count-pill">Mano: <strong>0 / 5</strong></span>
+              <span class="squad-pill cmd-pill" id="squad-cmd-pill">Figuras Históricas: <strong>0 / 1</strong></span>
+              <span class="squad-pill power-pill" id="squad-power-pill">Fuerza: <strong>0</strong></span>
+            </div>
+            <div class="squad-quick-actions">
+              <button type="button" id="btn-squad-auto" class="small-btn">Auto-rellenar</button>
+              <button type="button" id="btn-squad-clear" class="small-btn">Vaciar</button>
+            </div>
+          </div>
 
-      <div id="squad-feedback" class="squad-feedback hidden" role="status" aria-live="polite"></div>
+          <div id="squad-selected-strip" class="squad-selected-strip"></div>
+          <div id="squad-feedback" class="squad-feedback" role="status" aria-live="polite">Pulsa una carta abajo para cambiarla al instante, o arrástrala sobre un hueco.</div>
+        </div>
 
-      <div class="squad-selected-wrap">
-        <div class="squad-section-label">MANO SELECCIONADA (PULSA UNA FICHA PARA QUITARLA)</div>
-        <div id="squad-selected-strip" class="squad-selected-strip"></div>
+        <aside class="squad-brief" aria-label="Resumen táctico del nivel">
+          <div id="squad-mini-board" class="squad-mini-board" aria-hidden="true"></div>
+          <div class="squad-brief-info">
+            <div class="squad-brief-title" id="squad-level-pill">Campo Abierto 3×3</div>
+            <div class="squad-brief-enemy" id="squad-enemy-summary">Rival: Jarl Nórdico</div>
+            <div class="squad-brief-tags" id="squad-brief-tags"></div>
+          </div>
+        </aside>
       </div>
 
       <div class="squad-pool-toolbar">
-        <div class="squad-section-label">TUS CARTAS DESBLOQUEADAS</div>
         <div class="arsenal-filters" id="squad-filters">
           <button type="button" data-filter="all" class="filter-btn active">Todas</button>
           <button type="button" data-filter="commander" class="filter-btn">Figuras Históricas</button>
           <button type="button" data-filter="machine" class="filter-btn">Máquinas</button>
           <button type="button" data-filter="regiment" class="filter-btn">Unidades</button>
+        </div>
+        <div class="squad-sort-group" id="squad-sort-group" aria-label="Ordenar cartas">
+          <span class="squad-sort-label">Orden:</span>
+          <button type="button" data-sort="power" class="sort-chip active">Fuerza</button>
+          <button type="button" data-sort="top" class="sort-chip">Norte</button>
+          <button type="button" data-sort="right" class="sort-chip">Este</button>
+          <button type="button" data-sort="bottom" class="sort-chip">Sur</button>
+          <button type="button" data-sort="left" class="sort-chip">Oeste</button>
         </div>
       </div>
 

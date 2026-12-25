@@ -23,6 +23,18 @@ window.Warstones = window.Warstones || {};
     'Los Jefes de fin de capítulo (10, 20, 30, 40, 50 y 60) se deciden al Mejor de 3 rondas.',
   ];
 
+  const LEGACY_UNIT_MAP = {
+    galleon: 'santisima',
+    zeppelin: 'hood',
+    uboot: 'u47',
+    bf109: 'tirpitz',
+    spitfire: 'victory',
+    stuka: 'memphis_belle',
+    zero: 'akagi',
+    katyusha: 'enterprise',
+    b17: 'enola_gay',
+  };
+
   let saveData = loadSave();
   let activeChapterTab = 1;
   let collectionFilter = 'all';
@@ -35,6 +47,9 @@ window.Warstones = window.Warstones || {};
     levelNum: 1,
     selectedIds: [],
     filter: 'all',
+    sort: 'power',
+    targetSlotIndex: null,
+    justSwappedId: null,
     lastHandsByLevel: {},
   };
 
@@ -70,18 +85,6 @@ window.Warstones = window.Warstones || {};
       highestUnlocked: 1,
     };
   }
-
-  const LEGACY_UNIT_MAP = {
-    galleon: 'santisima',
-    zeppelin: 'hood',
-    uboot: 'u47',
-    bf109: 'tirpitz',
-    spitfire: 'victory',
-    stuka: 'memphis_belle',
-    zero: 'akagi',
-    katyusha: 'enterprise',
-    b17: 'enola_gay',
-  };
 
   function loadSave() {
     try {
@@ -197,7 +200,11 @@ window.Warstones = window.Warstones || {};
     dom.squadSubtitle = byId('squad-subtitle');
     dom.squadCountPill = byId('squad-count-pill');
     dom.squadCmdPill = byId('squad-cmd-pill');
+    dom.squadPowerPill = byId('squad-power-pill');
     dom.squadLevelPill = byId('squad-level-pill');
+    dom.squadMiniBoard = byId('squad-mini-board');
+    dom.squadEnemySummary = byId('squad-enemy-summary');
+    dom.squadBriefTags = byId('squad-brief-tags');
     dom.squadFeedback = byId('squad-feedback');
     dom.squadSelectedStrip = byId('squad-selected-strip');
     dom.squadPoolGrid = byId('squad-pool-grid');
@@ -1022,15 +1029,173 @@ window.Warstones = window.Warstones || {};
     });
   }
 
-  function setSquadFeedback(msg) {
+  function setSquadFeedback(msg, tone) {
     if (!dom.squadFeedback) return;
-    if (!msg) {
-      dom.squadFeedback.textContent = '';
-      dom.squadFeedback.classList.add('hidden');
-    } else {
-      dom.squadFeedback.textContent = msg;
-      dom.squadFeedback.classList.remove('hidden');
+    dom.squadFeedback.className = 'squad-feedback' + (tone ? ` is-${tone}` : '');
+    dom.squadFeedback.textContent =
+      msg || 'Pulsa cualquier carta para añadirla o cambiarla al instante, o arrástrala a un hueco.';
+  }
+
+  function renderSquadMiniBoard(preset) {
+    if (!dom.squadMiniBoard) return;
+    const size = preset.size;
+    const blockedSet = new Set(preset.blocked.map(([r, c]) => `${r},${c}`));
+    dom.squadMiniBoard.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+    dom.squadMiniBoard.style.gridTemplateRows = `repeat(${size}, 1fr)`;
+    dom.squadMiniBoard.innerHTML = '';
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'mini-cell' + (blockedSet.has(`${r},${c}`) ? ' blocked' : '');
+        dom.squadMiniBoard.appendChild(cell);
+      }
     }
+  }
+
+  function swapIntoSquadSlot(unitId, slotIndex) {
+    const lvl = W.getLevel(squadState.levelNum);
+    const preset = W.BOARD_PRESETS[lvl.board] || W.BOARD_PRESETS.open3;
+    const maxCmds = W.getMaxCommandersForLevel(lvl.num);
+    const unit = W.getUnitById(unitId);
+    const isCmd = unit.category === 'commander';
+    const sel = squadState.selectedIds;
+
+    // Si ya está en la mano, la intercambia de posición con el hueco destino
+    const existingIdx = sel.indexOf(unitId);
+    if (existingIdx !== -1) {
+      if (slotIndex < sel.length && existingIdx !== slotIndex) {
+        [sel[existingIdx], sel[slotIndex]] = [sel[slotIndex], sel[existingIdx]];
+        squadState.justSwappedId = unitId;
+        squadState.targetSlotIndex = null;
+        W.audio.playSelect();
+        setSquadFeedback(`${unit.name} movido a la posición #${slotIndex + 1}.`, 'swap');
+        renderSquadModal();
+      }
+      return;
+    }
+
+    const cmdIndices = sel.reduce((acc, id, i) => {
+      if (W.getUnitById(id).category === 'commander') acc.push(i);
+      return acc;
+    }, []);
+
+    if (slotIndex < sel.length) {
+      const displacedId = sel[slotIndex];
+      const displaced = W.getUnitById(displacedId);
+      const displacedIsCmd = displaced.category === 'commander';
+      if (isCmd && !displacedIsCmd && cmdIndices.length >= maxCmds) {
+        const cmdIdx = cmdIndices[cmdIndices.length - 1];
+        const prevCmd = W.getUnitById(sel[cmdIdx]);
+        sel[cmdIdx] = unitId;
+        squadState.justSwappedId = unitId;
+        squadState.targetSlotIndex = null;
+        W.audio.playSelect();
+        setSquadFeedback(`${unit.name} sustituye a ${prevCmd.name} (máx. ${maxCmds} ${maxCmds === 1 ? 'Figura Histórica' : 'Figuras Históricas'}).`, 'swap');
+        renderSquadModal();
+        return;
+      }
+      sel[slotIndex] = unitId;
+      squadState.justSwappedId = unitId;
+      squadState.targetSlotIndex = null;
+      W.audio.playSelect();
+      setSquadFeedback(`${unit.name} sustituye a ${displaced.name}.`, 'swap');
+      renderSquadModal();
+      return;
+    }
+
+    if (sel.length < preset.handSize) {
+      if (isCmd && cmdIndices.length >= maxCmds) {
+        const cmdIdx = cmdIndices[cmdIndices.length - 1];
+        const prevCmd = W.getUnitById(sel[cmdIdx]);
+        sel[cmdIdx] = unitId;
+        squadState.justSwappedId = unitId;
+        squadState.targetSlotIndex = null;
+        W.audio.playSelect();
+        setSquadFeedback(`${unit.name} sustituye a ${prevCmd.name}.`, 'swap');
+        renderSquadModal();
+        return;
+      }
+      sel.push(unitId);
+      squadState.justSwappedId = unitId;
+      squadState.targetSlotIndex = null;
+      W.audio.playSelect();
+      setSquadFeedback(`${unit.name} añadido a tu mano.`, 'swap');
+      renderSquadModal();
+    }
+  }
+
+  function handlePoolCardClick(unit) {
+    const lvl = W.getLevel(squadState.levelNum);
+    const preset = W.BOARD_PRESETS[lvl.board] || W.BOARD_PRESETS.open3;
+    const handSize = preset.handSize;
+    const maxCmds = W.getMaxCommandersForLevel(lvl.num);
+    const sel = squadState.selectedIds;
+    const selIdx = sel.indexOf(unit.id);
+
+    if (selIdx !== -1) {
+      W.audio.playSelect();
+      squadState.selectedIds = sel.filter((id) => id !== unit.id);
+      if (squadState.targetSlotIndex === selIdx) squadState.targetSlotIndex = null;
+      else if (squadState.targetSlotIndex !== null && squadState.targetSlotIndex > selIdx) {
+        squadState.targetSlotIndex--;
+      }
+      squadState.justSwappedId = null;
+      setSquadFeedback(`${unit.name} retirado de tu mano.`);
+      renderSquadModal();
+      return;
+    }
+
+    if (squadState.targetSlotIndex !== null) {
+      swapIntoSquadSlot(unit.id, squadState.targetSlotIndex);
+      return;
+    }
+
+    const isCmd = unit.category === 'commander';
+    const cmdIndices = sel.reduce((acc, id, i) => {
+      if (W.getUnitById(id).category === 'commander') acc.push(i);
+      return acc;
+    }, []);
+
+    // Intercambio directo 1 clic si ya alcanzaste el tope de Figuras Históricas
+    if (isCmd && cmdIndices.length >= maxCmds) {
+      const replaceIdx = cmdIndices[cmdIndices.length - 1];
+      const prevCmd = W.getUnitById(sel[replaceIdx]);
+      sel[replaceIdx] = unit.id;
+      squadState.justSwappedId = unit.id;
+      W.audio.playSelect();
+      setSquadFeedback(`${unit.name} entra por ${prevCmd.name}.`, 'swap');
+      renderSquadModal();
+      return;
+    }
+
+    if (sel.length < handSize) {
+      sel.push(unit.id);
+      squadState.justSwappedId = unit.id;
+      W.audio.playSelect();
+      setSquadFeedback(`${unit.name} añadido a tu mano.`, 'swap');
+      renderSquadModal();
+      return;
+    }
+
+    // Mano llena: sustituye automáticamente el apoyo de menor fuerza en 1 clic
+    let replaceIdx = -1;
+    let lowestPow = Infinity;
+    sel.forEach((id, i) => {
+      const u = W.getUnitById(id);
+      if (u.category === 'commander') return;
+      const p = W.getUnitPower(u);
+      if (p <= lowestPow) {
+        lowestPow = p;
+        replaceIdx = i;
+      }
+    });
+    if (replaceIdx === -1) replaceIdx = sel.length - 1;
+    const displaced = W.getUnitById(sel[replaceIdx]);
+    sel[replaceIdx] = unit.id;
+    squadState.justSwappedId = unit.id;
+    W.audio.playSelect();
+    setSquadFeedback(`${unit.name} sustituye a ${displaced.name}.`, 'swap');
+    renderSquadModal();
   }
 
   function openSquadModal(levelNum) {
@@ -1051,9 +1216,15 @@ window.Warstones = window.Warstones || {};
     squadState.levelNum = lvl.num;
     squadState.selectedIds = initial || W.buildRecommendedHand(lvl.num, saveData.unlocked);
     squadState.filter = 'all';
+    squadState.sort = 'power';
+    squadState.targetSlotIndex = null;
+    squadState.justSwappedId = null;
 
     document.querySelectorAll('#squad-filters .filter-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.filter === 'all');
+    });
+    document.querySelectorAll('#squad-sort-group .sort-chip').forEach((b) => {
+      b.classList.toggle('active', b.dataset.sort === 'power');
     });
 
     setSquadFeedback('');
@@ -1070,14 +1241,15 @@ window.Warstones = window.Warstones || {};
 
     const selected = squadState.selectedIds;
     const cmdCount = selected.filter((id) => W.getUnitById(id).category === 'commander').length;
+    const totalPower = selected.reduce((sum, id) => sum + W.getUnitPower(W.getUnitById(id)), 0);
     const isHandFull = selected.length >= handSize;
     const isCmdCap = cmdCount >= maxCmds;
 
     dom.squadTitle.textContent = `NIVEL ${String(lvl.num).padStart(2, '0')}: ${lvl.title.toUpperCase()}`;
     dom.squadSubtitle.textContent =
-      `Rival: ${lvl.enemyName}. Elige ${handSize} fichas entre tus cartas desbloqueadas (máximo ${maxCmds} ${
-        maxCmds === 1 ? 'Figura Histórica' : 'Figuras Históricas'
-      }${lvl.num <= 15 ? '; a partir del nivel 16 podrás llevar 2' : ''}).`;
+      `Máximo ${maxCmds} ${maxCmds === 1 ? 'Figura Histórica' : 'Figuras Históricas'}${
+        lvl.num <= 15 ? ' (2 a partir del nivel 16)' : ''
+      }. Pulsa cualquier carta para añadirla o intercambiarla en un clic.`;
 
     dom.squadCountPill.innerHTML = `Mano: <strong>${selected.length} / ${handSize}</strong>`;
     dom.squadCountPill.classList.toggle('ready', selected.length === handSize);
@@ -1085,38 +1257,137 @@ window.Warstones = window.Warstones || {};
     dom.squadCmdPill.innerHTML = `Figuras Históricas: <strong>${cmdCount} / ${maxCmds}</strong>`;
     dom.squadCmdPill.classList.toggle('at-cap', isCmdCap);
 
-    dom.squadLevelPill.textContent = `${preset.name}, IA ${diffLabel}${lvl.isBoss ? ' (Jefe 3 rondas)' : ''}`;
+    if (dom.squadPowerPill) {
+      dom.squadPowerPill.innerHTML = `Fuerza: <strong>${totalPower}</strong>`;
+    }
+
+    renderSquadMiniBoard(preset);
+    dom.squadLevelPill.textContent = `${preset.name}`;
+    if (dom.squadEnemySummary) {
+      const enemyPow = lvl.enemyHand.reduce((s, id) => s + W.getUnitPower(W.getUnitById(id)), 0);
+      dom.squadEnemySummary.textContent = lvl.fog
+        ? `${lvl.enemyName} (IA ${diffLabel}): mano oculta por Niebla.`
+        : `${lvl.enemyName} (IA ${diffLabel}): fuerza ${enemyPow} pinchos.`;
+    }
+    if (dom.squadBriefTags) {
+      const btags = [];
+      if (lvl.isBoss) btags.push('<span class="mod-tag mod-boss">JEFE 3R</span>');
+      if (lvl.combo) btags.push('<span class="mod-tag mod-combo">CADENA</span>');
+      if (lvl.fog) btags.push('<span class="mod-tag mod-fog">NIEBLA</span>');
+      if (lvl.reward) {
+        const rw = W.getUnitById(lvl.reward);
+        btags.push(`<span class="mod-tag mod-reward">Botín: ${rw.name}</span>`);
+      }
+      dom.squadBriefTags.innerHTML = btags.join('');
+    }
+
+    // Actualiza contadores en las pestañas de categoría
+    const unlockedAll = saveData.unlocked.map((id) => W.getUnitById(id)).filter(Boolean);
+    const catCounts = {
+      all: unlockedAll.length,
+      commander: unlockedAll.filter((u) => u.category === 'commander').length,
+      machine: unlockedAll.filter((u) => u.category === 'machine').length,
+      regiment: unlockedAll.filter((u) => u.category === 'regiment').length,
+    };
+    const catLabels = {
+      all: 'Todas',
+      commander: 'Figuras Históricas',
+      machine: 'Máquinas',
+      regiment: 'Unidades',
+    };
+    document.querySelectorAll('#squad-filters .filter-btn').forEach((btn) => {
+      const f = btn.dataset.filter;
+      btn.textContent = `${catLabels[f]} (${catCounts[f]})`;
+    });
 
     dom.squadSelectedStrip.innerHTML = '';
     for (let i = 0; i < handSize; i++) {
       const uid = selected[i];
       const slot = document.createElement('div');
+      const isTargeted = squadState.targetSlotIndex === i;
+
       if (uid) {
         const unit = W.getUnitById(uid);
-        slot.className = `squad-slot${unit.category === 'commander' ? ' is-cmd' : ''}`;
-        slot.title = `Quitar a ${unit.name}`;
+        slot.className = `squad-slot${unit.category === 'commander' ? ' is-cmd' : ''}${isTargeted ? ' swap-target' : ''}${
+          squadState.justSwappedId === uid ? ' slot-pop' : ''
+        }`;
+        slot.title = `Pulsa para sustituir a ${unit.name}`;
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'squad-slot-remove';
+        removeBtn.setAttribute('aria-label', `Quitar a ${unit.name}`);
+        removeBtn.innerHTML =
+          '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.9"/></svg>';
+        removeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          W.audio.playSelect();
+          squadState.selectedIds = squadState.selectedIds.filter((id) => id !== uid);
+          squadState.targetSlotIndex = null;
+          squadState.justSwappedId = null;
+          setSquadFeedback(`${unit.name} retirado de tu mano.`);
+          renderSquadModal();
+        });
+        slot.appendChild(removeBtn);
+
         slot.appendChild(W.createStoneElement(unit, 'player', { compact: true }));
         const nameEl = document.createElement('div');
         nameEl.className = 'squad-slot-name';
         nameEl.textContent = unit.name;
         slot.appendChild(nameEl);
+
         slot.addEventListener('click', () => {
           W.audio.playSelect();
-          squadState.selectedIds = squadState.selectedIds.filter((id) => id !== uid);
-          setSquadFeedback('');
+          if (squadState.targetSlotIndex === i) {
+            squadState.targetSlotIndex = null;
+            setSquadFeedback('');
+          } else {
+            squadState.targetSlotIndex = i;
+            setSquadFeedback(`Sustituyendo a ${unit.name}: pulsa cualquier carta abajo para ponerla en este hueco.`, 'target');
+          }
+          squadState.justSwappedId = null;
           renderSquadModal();
         });
       } else {
-        slot.className = 'squad-slot empty-slot';
-        slot.textContent = `VACÍO ${i + 1}`;
+        slot.className = `squad-slot empty-slot${isTargeted ? ' swap-target' : ''}`;
+        slot.textContent = `+ HUECO ${i + 1}`;
+        slot.addEventListener('click', () => {
+          W.audio.playSelect();
+          squadState.targetSlotIndex = isTargeted ? null : i;
+          squadState.justSwappedId = null;
+          setSquadFeedback(isTargeted ? '' : `Elige una carta abajo para llenar el hueco ${i + 1}.`, isTargeted ? '' : 'target');
+          renderSquadModal();
+        });
       }
+
+      slot.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        slot.classList.add('drag-over-slot');
+      });
+      slot.addEventListener('dragleave', () => {
+        slot.classList.remove('drag-over-slot');
+      });
+      slot.addEventListener('drop', (e) => {
+        e.preventDefault();
+        slot.classList.remove('drag-over-slot');
+        const draggedId = e.dataTransfer.getData('text/plain');
+        if (draggedId && saveData.unlocked.includes(draggedId)) {
+          swapIntoSquadSlot(draggedId, i);
+        }
+      });
+
       dom.squadSelectedStrip.appendChild(slot);
     }
 
-    const unlockedUnits = saveData.unlocked
-      .map((id) => W.getUnitById(id))
-      .filter((u) => u && (squadState.filter === 'all' || u.category === squadState.filter))
+    const edgeSortMap = { top: 0, right: 1, bottom: 2, left: 3 };
+    const unlockedUnits = unlockedAll
+      .filter((u) => squadState.filter === 'all' || u.category === squadState.filter)
       .sort((a, b) => {
+        if (squadState.sort in edgeSortMap) {
+          const ei = edgeSortMap[squadState.sort];
+          const de = b.edges[ei] - a.edges[ei];
+          if (de !== 0) return de;
+        }
         const dp = W.getUnitPower(b) - W.getUnitPower(a);
         return dp !== 0 ? dp : a.name.localeCompare(b.name, 'es');
       });
@@ -1126,14 +1397,12 @@ window.Warstones = window.Warstones || {};
       const selIdx = selected.indexOf(unit.id);
       const isSelected = selIdx !== -1;
       const isCmd = unit.category === 'commander';
-      const blockedByCmd = !isSelected && isCmd && isCmdCap;
-      const blockedByFull = !isSelected && isHandFull;
 
       const card = document.createElement('div');
       card.className = 'arsenal-item unlocked-card';
+      card.draggable = true;
       if (isSelected) card.classList.add('in-squad');
       if (isCmd) card.classList.add('is-cmd-card');
-      if (blockedByCmd || blockedByFull) card.classList.add('cap-blocked');
 
       if (isCmd) {
         const tag = document.createElement('span');
@@ -1159,36 +1428,32 @@ window.Warstones = window.Warstones || {};
       `;
       card.appendChild(meta);
 
-      card.addEventListener('click', () => {
-        if (isSelected) {
-          W.audio.playSelect();
-          squadState.selectedIds = squadState.selectedIds.filter((id) => id !== unit.id);
-          setSquadFeedback('');
-          renderSquadModal();
-          return;
-        }
-        if (isCmd && isCmdCap) {
-          W.audio.playInvalid();
-          setSquadFeedback(
-            `Límite de Figuras Históricas alcanzado: máximo ${maxCmds} en el Nivel ${lvl.num}${
-              lvl.num <= 15 ? ' (desbloqueas 2 a partir del Nivel 16).' : '.'
-            }`
-          );
-          return;
-        }
-        if (isHandFull) {
-          W.audio.playInvalid();
-          setSquadFeedback(`Tu mano ya tiene ${handSize} cartas. Pulsa una ficha arriba para sustituirla.`);
-          return;
-        }
-        W.audio.playSelect();
-        squadState.selectedIds.push(unit.id);
-        setSquadFeedback('');
-        renderSquadModal();
+      const hint = document.createElement('span');
+      hint.className = 'squad-action-hint';
+      if (isSelected) {
+        hint.textContent = 'EN MANO';
+      } else if (squadState.targetSlotIndex !== null) {
+        hint.textContent = 'COLOCAR AQUÍ';
+      } else if (isCmd && isCmdCap) {
+        hint.textContent = 'CAMBIAR FIGURA';
+      } else if (isHandFull) {
+        hint.textContent = 'SUSTITUIR';
+      } else {
+        hint.textContent = '+ AÑADIR';
+      }
+      card.appendChild(hint);
+
+      card.addEventListener('dragstart', (e) => {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', unit.id);
       });
+
+      card.addEventListener('click', () => handlePoolCardClick(unit));
 
       dom.squadPoolGrid.appendChild(card);
     });
+
+    squadState.justSwappedId = null;
 
     const canDeploy = selected.length === handSize && cmdCount <= maxCmds;
     dom.btnSquadDeploy.disabled = !canDeploy;
@@ -1455,17 +1720,29 @@ window.Warstones = window.Warstones || {};
       });
     });
 
+    document.querySelectorAll('#squad-sort-group .sort-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        W.audio.playSelect();
+        squadState.sort = btn.dataset.sort;
+        document.querySelectorAll('#squad-sort-group .sort-chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSquadModal();
+      });
+    });
+
     dom.btnSquadAuto.addEventListener('click', () => {
       W.audio.playSelect();
       squadState.selectedIds = W.buildRecommendedHand(squadState.levelNum, saveData.unlocked);
-      setSquadFeedback('');
+      squadState.targetSlotIndex = null;
+      setSquadFeedback('Mano recomendada cargada.', 'swap');
       renderSquadModal();
     });
 
     dom.btnSquadClear.addEventListener('click', () => {
       W.audio.playSelect();
       squadState.selectedIds = [];
-      setSquadFeedback('');
+      squadState.targetSlotIndex = null;
+      setSquadFeedback('Mano vaciada. Pulsa cartas abajo para armarla.');
       renderSquadModal();
     });
 
