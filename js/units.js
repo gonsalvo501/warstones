@@ -14,6 +14,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [4, 4, 4, 4],
+      ability: {
+        name: 'Gran Batería',
+        summary: 'Al desplegar, reduce en 1 todos los bordes de los rivales en su fila y columna.',
+      },
       desc: 'Emperador y estratega francés. Obligó a siete coaliciones europeas a unirse para frenar su genio operacional y su artillería.',
     },
     {
@@ -24,6 +28,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [4, 4, 3, 4],
+      ability: {
+        name: 'Carga de los Compañeros',
+        summary: 'Si captura al menos 1 ficha al entrar, dispara captura en cadena automática.',
+      },
       desc: 'Rey de Macedonia, invicto en campaña. Derribó al Imperio persa combinando la falange con cargas decisivas de caballería.',
     },
     {
@@ -34,6 +42,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [4, 4, 3, 3],
+      ability: {
+        name: 'Veni, Vidi, Vici',
+        summary: 'Si captura 2 o más fichas al entrar, gana escudo de Fortaleza (bloquea 1 captura).',
+      },
       desc: 'General y estadista romano. Referente clásico de velocidad operacional, fortificación de asedio y conquista de las Galias.',
     },
     {
@@ -44,6 +56,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [4, 4, 2, 4],
+      ability: {
+        name: 'Tormenta de la Estepa',
+        summary: 'Al desplegar, debilita en 1 los 4 bordes de los rivales en las 4 diagonales.',
+      },
       desc: 'Fundador del Imperio mongol. Temido en toda Eurasia por su disciplina, guerra de maniobra rápida e inteligencia estratégica.',
     },
     {
@@ -54,6 +70,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [4, 3, 3, 3],
+      ability: {
+        name: 'Cerco de Cannas',
+        summary: 'Si entra adyacente a 2 o más rivales, ataca con +1 en todos sus bordes (hasta 5).',
+      },
       desc: 'Estratega cartaginés que tuvo en jaque a Roma durante 15 años en Italia tras cruzar los Alpes y cercar a las legiones en Cannas.',
     },
     {
@@ -64,6 +84,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'epic',
       edges: [3, 4, 4, 0],
+      ability: {
+        name: 'Defensa de Cartagena',
+        summary: 'Entra con escudo de Fortaleza (inmune a la 1.ª captura) y desactiva Minas sin daño.',
+      },
       desc: 'Almirante español defensor de Cartagena de Indias frente a una armada británica de más de 180 buques.',
     },
     {
@@ -74,6 +98,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'epic',
       edges: [4, 3, 2, 2],
+      ability: {
+        name: 'Ruptura Acorazada',
+        summary: 'Al desplegar ataca con +1 en Norte y Este (su Norte alcanza fuerza 5).',
+      },
       desc: 'El general aliado más temido por el Alto Mando alemán, especialista en rupturas acorazadas a gran velocidad.',
     },
     {
@@ -84,6 +112,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [4, 4, 0, 4],
+      ability: {
+        name: 'Arte de la Guerra',
+        summary: 'Disipa la Niebla de Guerra y roba 1 pincho al rival adyacente más fuerte para su borde Sur.',
+      },
       desc: 'General y tratadista chino, autor de «El arte de la guerra», manual de estrategia estudiado durante siglos.',
     },
     {
@@ -94,6 +126,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [3, 4, 4, 2],
+      ability: {
+        name: 'Frente de Hierro',
+        summary: 'Su Este ataca como 5 si hay rival a la derecha; otorga +1 defensivo a aliados adyacentes.',
+      },
       desc: 'Militar español del siglo XX. General durante la Guerra Civil española y jefe de Estado posterior.',
     },
     {
@@ -104,6 +140,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [4, 4, 1, 4],
+      ability: {
+        name: 'Blitzkrieg Relámpago',
+        summary: 'Su Este ataca como 5 al desplegar y activa captura en cadena durante ese turno.',
+      },
       desc: 'Líder político y comandante supremo alemán durante la II Guerra Mundial (1939–1945).',
     },
     {
@@ -114,6 +154,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [2, 4, 2, 4],
+      ability: {
+        name: 'Zorro del Desierto',
+        summary: 'Si despliega con al menos 2 casillas libres alrededor, ataca con +1 en los 4 bordes.',
+      },
       desc: 'El «Zorro del Desierto», admirado en su época incluso por el mando británico por su dominio de la guerra móvil.',
     },
     {
@@ -124,6 +168,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [3, 3, 3, 3],
+      ability: {
+        name: 'Rodillo del Este',
+        summary: 'Mientras tenga al menos 1 ficha aliada adyacente, gana +1 en los 4 bordes.',
+      },
       desc: 'Mariscal de la URSS, artífice de Moscú, Stalingrado, Kursk y Berlín, reconocido internacionalmente por aliados y rivales.',
     },
     {
@@ -134,6 +182,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [3, 4, 3, 2],
+      ability: {
+        name: 'Cruzar la T',
+        summary: 'Sus flancos horizontales (Este y Oeste) ganan +1 permanente (Este 5, Oeste 3).',
+      },
       desc: 'Almirante británico invicto en el Nilo, Copenhague y Trafalgar, máxima autoridad de la guerra naval a vela.',
     },
     {
@@ -144,6 +196,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'epic',
       edges: [3, 3, 3, 2],
+      ability: {
+        name: 'Caballería de Hattin',
+        summary: 'Rompe escudos de Fortaleza adyacentes al entrar y captura también en caso de empate.',
+      },
       desc: 'Sultán de Egipto y Siria respetado en Europa y Oriente por su victoria en Hattin y su liderazgo frente a los cruzados.',
     },
     {
@@ -154,6 +210,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'epic',
       edges: [3, 3, 1, 3],
+      ability: {
+        name: 'Estandarte de Orleans',
+        summary: 'Aura pasiva: las fichas aliadas adyacentes ganan +1 en sus 4 bordes.',
+      },
       desc: 'Figura decisiva que levantó el sitio de Orleans y cambió el curso moral y militar de la Guerra de los Cien Años.',
     },
     {
@@ -164,6 +224,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'epic',
       edges: [4, 2, 2, 2],
+      ability: {
+        name: 'Paso de los Andes',
+        summary: 'Ignora Minas, suma +2 en Colina y gana +1 en llano si apoya en borde o búnker.',
+      },
       desc: 'Libertador sudamericano, célebre por el paso de los Andes y sus victorias estratégicas en Boyacá, Carabobo y Junín.',
     },
     {
@@ -174,6 +238,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'epic',
       edges: [3, 4, 3, 1],
+      ability: {
+        name: 'Logística Overlord',
+        summary: 'Al desplegar, refuerza en +1 permanente los 4 bordes de tu ficha aliada más débil.',
+      },
       desc: 'Comandante supremo aliado en Europa, maestro de la logística a gran escala y de la Operación Overlord.',
     },
     {
@@ -184,6 +252,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'epic',
       edges: [2, 4, 1, 4],
+      ability: {
+        name: 'Ataque Aeronaval',
+        summary: 'Al desplegar, bombardea al rival más fuerte del tablero (-1 en sus 4 bordes).',
+      },
       desc: 'Almirante japonés temido por la Armada de EE. UU., visionario del poder aeronaval de portaaviones.',
     },
     {
@@ -194,6 +266,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'epic',
       edges: [3, 3, 2, 2],
+      ability: {
+        name: 'Tizona Invicta',
+        summary: 'En su despliegue gana también los empates en todos los bordes enfrentados.',
+      },
       desc: 'Rodrigo Díaz de Vivar, jefe militar castellano invicto en campaña, respetado en crónicas cristianas y andalusíes.',
     },
     {
@@ -204,6 +280,10 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [4, 3, 4, 1],
+      ability: {
+        name: 'Cuadro de Waterloo',
+        summary: 'Al defender, suma +1 pincho en el borde atacado (Norte y Sur defienden como 5).',
+      },
       desc: 'General británico invicto en la Península Ibérica y vencedor de Waterloo, referente de defensa táctica.',
     },
 
@@ -632,35 +712,34 @@ window.Warstones = window.Warstones || {};
     return unit.id === 'bolivar' ? 'assets/units/bolivar.png' : `assets/units/${unit.id}.jpg`;
   }
 
-  function renderSpikes(count, side) {
-    if (!count || count <= 0) return '';
-    let html = `<div class="spikes spikes-${side} count-${count}">`;
-    for (let i = 0; i < count; i++) {
-      html += `<span class="spike"></span>`;
+  function renderSpikes(baseCount, effCount, side) {
+    const base = Math.max(0, Math.min(5, baseCount || 0));
+    const eff = Math.max(0, Math.min(5, effCount != null ? effCount : base));
+    const total = Math.max(base, eff);
+    if (total <= 0) return '';
+    let html = `<div class="spikes spikes-${side} count-${total}">`;
+    for (let i = 0; i < total; i++) {
+      let cls = 'spike';
+      if (i >= base && i < eff) cls += ' spike-boost';
+      else if (i >= eff && i < base) cls += ' spike-debuff';
+      html += `<span class="${cls}"></span>`;
     }
     html += `</div>`;
     return html;
   }
 
-  function createStoneElement(unit, owner, opts) {
-    opts = opts || {};
-    const cat = unit.category || 'regiment';
-    const el = document.createElement('div');
-    el.className = `warstone owner-${owner} rarity-${unit.rarity} cat-${cat}`;
-    if (opts.compact) el.classList.add('compact');
-    if (opts.ghost) el.classList.add('ghost');
-    if (opts.extraClass) el.classList.add(opts.extraClass);
-    el.dataset.unitId = unit.id;
+  function buildStoneFaceMarkup(unit, imgSrc, baseEdges, effEdges, opts) {
+    const shieldHtml = opts.shielded
+      ? `<span class="stone-shield-crest" title="Escudo de Fortaleza activo (bloquea 1 captura)">
+           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8L17 4.6v5.2c0 4.3-2.9 7.2-7 8.5-4.1-1.3-7-4.2-7-8.5V4.6L10 1.8z" fill="currentColor" stroke="#14161a" stroke-width="1.4"/></svg>
+         </span>`
+      : '';
 
-    const [top, right, bottom, left] = unit.edges;
-    const imgSrc = getUnitImage(unit);
-    el.title = `${unit.name} (${unit.role}${unit.era ? ', ' + unit.era : ''})`;
-
-    el.innerHTML = `
-      ${renderSpikes(top, 'top')}
-      ${renderSpikes(right, 'right')}
-      ${renderSpikes(bottom, 'bottom')}
-      ${renderSpikes(left, 'left')}
+    return `
+      ${renderSpikes(baseEdges[0], effEdges[0], 'top')}
+      ${renderSpikes(baseEdges[1], effEdges[1], 'right')}
+      ${renderSpikes(baseEdges[2], effEdges[2], 'bottom')}
+      ${renderSpikes(baseEdges[3], effEdges[3], 'left')}
       <div class="stone-frame">
         <div class="stone-inner">
           <div class="stone-photo-wrap">
@@ -669,8 +748,54 @@ window.Warstones = window.Warstones || {};
           <div class="stone-faction-tint"></div>
         </div>
         <span class="rarity-gem" title="${RARITY_META[unit.rarity].label}"></span>
+        ${shieldHtml}
       </div>
     `;
+  }
+
+  function createStoneElement(unit, owner, opts) {
+    opts = opts || {};
+    const cat = unit.category || 'regiment';
+    const baseEdges = opts.baseEdges || unit.edges;
+    const effEdges = opts.effectiveEdges || baseEdges;
+    const imgSrc = getUnitImage(unit);
+    const titleStr = `${unit.name} (${unit.role}${unit.era ? ', ' + unit.era : ''})${
+      unit.ability ? ' | ' + unit.ability.name + ': ' + unit.ability.summary : ''
+    }`;
+
+    if (opts.flipFromOwner && opts.flipFromOwner !== owner) {
+      const axis = opts.flipAxis === 'x' ? 'x' : 'y';
+      const wrapper = document.createElement('div');
+      wrapper.className = `stone-flip-scene flip-axis-${axis}`;
+      wrapper.dataset.unitId = unit.id;
+      wrapper.title = titleStr;
+
+      const flipper = document.createElement('div');
+      flipper.className = 'stone-flipper';
+
+      const front = document.createElement('div');
+      front.className = `warstone stone-face stone-face-front owner-${opts.flipFromOwner} rarity-${unit.rarity} cat-${cat}`;
+      front.innerHTML = buildStoneFaceMarkup(unit, imgSrc, baseEdges, effEdges, opts);
+
+      const back = document.createElement('div');
+      back.className = `warstone stone-face stone-face-back owner-${owner} rarity-${unit.rarity} cat-${cat}`;
+      back.innerHTML = buildStoneFaceMarkup(unit, imgSrc, baseEdges, effEdges, opts);
+
+      flipper.appendChild(front);
+      flipper.appendChild(back);
+      wrapper.appendChild(flipper);
+      return wrapper;
+    }
+
+    const el = document.createElement('div');
+    el.className = `warstone owner-${owner} rarity-${unit.rarity} cat-${cat}`;
+    if (opts.compact) el.classList.add('compact');
+    if (opts.ghost) el.classList.add('ghost');
+    if (opts.shielded) el.classList.add('has-shield');
+    if (opts.extraClass) el.classList.add(opts.extraClass);
+    el.dataset.unitId = unit.id;
+    el.title = titleStr;
+    el.innerHTML = buildStoneFaceMarkup(unit, imgSrc, baseEdges, effEdges, opts);
 
     return el;
   }

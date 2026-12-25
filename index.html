@@ -93,16 +93,28 @@
       <div class="start-menu-buttons">
         <button id="btn-menu-start" class="menu-btn menu-btn-primary">
           <svg class="ui-ico" viewBox="0 0 20 20"><polygon points="5,3 17,10 5,17" fill="currentColor"/></svg>
-          <span id="btn-menu-start-label">INICIO</span>
+          <span id="btn-menu-start-label">CAMPAÑA</span>
         </button>
-        <button id="btn-menu-tutorial" class="menu-btn">
-          <svg class="ui-ico" viewBox="0 0 20 20"><rect x="3" y="2.5" width="14" height="15" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/><line x1="6.5" y1="7" x2="13.5" y2="7" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="10.5" x2="13.5" y2="10.5" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="14" x2="10.5" y2="14" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span>TUTORIAL</span>
-        </button>
-        <button id="btn-menu-cards" class="menu-btn">
-          <svg class="ui-ico" viewBox="0 0 20 20"><path d="M10 2L17 5v5c0 4.5-3 7.3-7 8.5C6 17.3 3 14.5 3 10V5l7-3z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1.8"/></svg>
-          <span id="btn-menu-cards-label">CARTAS (6/60)</span>
-        </button>
+        <div class="start-mode-row">
+          <button id="btn-menu-skirmish" class="menu-btn menu-btn-mode">
+            <svg class="ui-ico" viewBox="0 0 20 20"><path d="M4 16L15 5M11 4h5v5M5 5l10 10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg>
+            <span>ESCARAMUZA VS IA</span>
+          </button>
+          <button id="btn-menu-duel" class="menu-btn menu-btn-mode">
+            <svg class="ui-ico" viewBox="0 0 20 20"><circle cx="6.5" cy="7" r="2.7" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="13.5" cy="7" r="2.7" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M2.5 16c.5-2.8 2.2-4 4-4s3.5 1.2 4 4M9.5 16c.5-2.8 2.2-4 4-4s3.5 1.2 4 4" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+            <span>DUELO 1V1</span>
+          </button>
+        </div>
+        <div class="start-sub-row">
+          <button id="btn-menu-cards" class="menu-btn menu-btn-sub">
+            <svg class="ui-ico" viewBox="0 0 20 20"><path d="M10 2L17 5v5c0 4.5-3 7.3-7 8.5C6 17.3 3 14.5 3 10V5l7-3z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span id="btn-menu-cards-label">CARTAS (6/60)</span>
+          </button>
+          <button id="btn-menu-tutorial" class="menu-btn menu-btn-sub">
+            <svg class="ui-ico" viewBox="0 0 20 20"><rect x="3" y="2.5" width="14" height="15" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/><line x1="6.5" y1="7" x2="13.5" y2="7" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="10.5" x2="13.5" y2="10.5" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="14" x2="10.5" y2="14" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>TUTORIAL</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -246,6 +258,33 @@
         </div>
       </aside>
     </main>
+
+    <div id="commander-cutin" class="commander-cutin hidden" role="status" aria-live="polite">
+      <div class="cutin-band">
+        <div class="cutin-portrait-wrap">
+          <img id="cutin-img" src="" alt="" />
+        </div>
+        <div class="cutin-info">
+          <span class="cutin-kicker" id="cutin-faction">FIGURA HISTÓRICA DESPLEGADA</span>
+          <strong class="cutin-name" id="cutin-name">NAPOLEÓN</strong>
+          <div class="cutin-ability-name" id="cutin-ability-name">GRAN BATERÍA</div>
+          <p class="cutin-ability-desc" id="cutin-ability-desc">Al desplegar, reduce en 1 los bordes rivales en cruz.</p>
+        </div>
+        <span class="cutin-skip">TOCA PARA CONTINUAR</span>
+      </div>
+    </div>
+
+    <div id="turn-relay-overlay" class="turn-relay-overlay hidden" role="dialog" aria-modal="true">
+      <div class="turn-relay-card plate-cut">
+        <span class="relay-kicker">DUELO 1V1 LOCAL</span>
+        <h2 id="relay-title">TURNO DEL JUGADOR 2</h2>
+        <p id="relay-desc">Pasa el dispositivo al siguiente jugador y pulsa para descubrir su mano.</p>
+        <div class="relay-actions">
+          <button type="button" id="btn-relay-ready" class="accent-btn">Ver mi mano</button>
+          <button type="button" id="btn-relay-open-hands" class="secondary-btn">Jugar con manos abiertas</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
@@ -370,12 +409,12 @@
           <p>Antes de cada nivel eliges tu escuadrón entre tus cartas desbloqueadas. Solo puedes llevar 1 Figura Histórica por batalla en los niveles 1 a 15, y hasta 2 a partir del nivel 16.</p>
         </div>
         <div class="rule-item">
-          <h3>Condiciones especiales</h3>
-          <p>A medida que avanzas aparecen Búnkeres, tableros 4×4 y 5×5, Niebla de Guerra (mano rival oculta), capturas en Cadena y Jefes al Mejor de 3 rondas cada 10 niveles.</p>
+          <h3>Habilidades de Figuras Históricas y Terreno Táctico</h3>
+          <p>Desde el Capítulo II (y en Escaramuza y 1v1), las 20 Figuras Históricas activan su habilidad automática única y aparecen 4 casillas especiales: <strong>Colina</strong> (+1 pincho dorado, hasta 5), <strong>Fortaleza</strong> (escudo de 1 uso), <strong>Puesto de Mando</strong> (vale 2 puntos y desempata) y <strong>Mina</strong> (explota al pisarla y resta 1 pincho).</p>
         </div>
         <div class="rule-item">
-          <h3>Estrellas y rango</h3>
-          <p>Ganar por mayor margen otorga hasta 3 estrellas por nivel y te asciende desde Recluta hasta Mariscal Supremo.</p>
+          <h3>Campaña, Escaramuza y Duelo 1v1</h3>
+          <p>En Campaña superas 60 niveles y desbloqueas las 60 cartas. En <strong>Escaramuza vs IA</strong> y <strong>Duelo 1v1 (Local u Online por código)</strong> tienes las 60 cartas abiertas desde el inicio con modos Libre, Draft aleatorio o Espejo.</p>
         </div>
       </div>
 
@@ -449,10 +488,188 @@
     </div>
   </div>
 
+  <div id="modal-skirmish" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="skirmish-title">
+    <div class="modal-card lg-card plate-cut">
+      <div class="modal-head">
+        <div>
+          <h2 id="skirmish-title">ESCARAMUZA LIBRE VS IA</h2>
+          <p class="modal-desc">Las 60 cartas están disponibles. Configura el campo de batalla, el terreno táctico y el tipo de mazo.</p>
+        </div>
+        <button class="close-btn" data-close="modal-skirmish" aria-label="Cerrar"><svg class="ui-ico-sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
+
+      <div class="setup-grid">
+        <div class="setup-col">
+          <div class="setup-field">
+            <label for="skirmish-board">Tablero</label>
+            <select id="skirmish-board" class="war-select"></select>
+          </div>
+          <div class="setup-field">
+            <label>Dificultad de la IA</label>
+            <div class="segmented-group" id="skirmish-diff">
+              <button type="button" data-val="recruit" class="seg-btn">Recluta</button>
+              <button type="button" data-val="veteran" class="seg-btn active">Veterano</button>
+              <button type="button" data-val="general" class="seg-btn">General</button>
+            </div>
+          </div>
+          <div class="setup-field">
+            <label>Modo de mazo (60 cartas)</label>
+            <div class="segmented-group" id="skirmish-deck">
+              <button type="button" data-val="free" class="seg-btn active">Libre</button>
+              <button type="button" data-val="draft" class="seg-btn">Draft</button>
+              <button type="button" data-val="mirror" class="seg-btn">Espejo</button>
+            </div>
+          </div>
+          <div class="setup-field">
+            <label>Reglas de combate</label>
+            <div class="toggle-grid">
+              <label class="war-check"><input type="checkbox" id="skirmish-terrain" checked /><span>Terreno táctico</span></label>
+              <label class="war-check"><input type="checkbox" id="skirmish-abilities" checked /><span>Habilidades Comandantes</span></label>
+              <label class="war-check"><input type="checkbox" id="skirmish-combo" /><span>Captura en Cadena</span></label>
+              <label class="war-check"><input type="checkbox" id="skirmish-fog" /><span>Niebla de Guerra</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="setup-preview-card">
+          <div class="setup-preview-head">VISTA DEL CAMPO</div>
+          <div id="skirmish-mini-board" class="squad-mini-board setup-mini-lg"></div>
+          <div id="skirmish-board-info" class="setup-preview-info"></div>
+          <div class="terrain-legend">
+            <span class="t-dot t-hill">Colina +1</span>
+            <span class="t-dot t-fortress">Fortaleza</span>
+            <span class="t-dot t-hq">Mando ×2</span>
+            <span class="t-dot t-mine">Mina</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" data-close="modal-skirmish">Cancelar</button>
+        <button type="button" id="btn-skirmish-start" class="accent-btn">Elegir Escuadrón</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-duel" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="duel-title">
+    <div class="modal-card lg-card plate-cut">
+      <div class="modal-head">
+        <div>
+          <h2 id="duel-title">DUELO 1V1</h2>
+          <p class="modal-desc">Enfréntate a otro jugador en el mismo dispositivo o en línea por código de sala (las 60 cartas desbloqueadas).</p>
+        </div>
+        <button class="close-btn" data-close="modal-duel" aria-label="Cerrar"><svg class="ui-ico-sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
+
+      <div class="duel-tabs" id="duel-tabs">
+        <button type="button" data-tab="local" class="duel-tab active">1v1 Local (Pasa y Juega)</button>
+        <button type="button" data-tab="online" class="duel-tab">1v1 Online (Código de Sala)</button>
+      </div>
+
+      <div id="duel-panel-local" class="duel-panel">
+        <div class="setup-grid">
+          <div class="setup-col">
+            <div class="setup-field">
+              <label for="local-board">Tablero</label>
+              <select id="local-board" class="war-select"></select>
+            </div>
+            <div class="setup-field">
+              <label>Modo de mazo</label>
+              <div class="segmented-group" id="local-deck">
+                <button type="button" data-val="free" class="seg-btn active">Libre</button>
+                <button type="button" data-val="draft" class="seg-btn">Draft</button>
+                <button type="button" data-val="mirror" class="seg-btn">Espejo</button>
+              </div>
+            </div>
+            <div class="setup-field">
+              <label>Reglas de combate</label>
+              <div class="toggle-grid">
+                <label class="war-check"><input type="checkbox" id="local-terrain" checked /><span>Terreno táctico</span></label>
+                <label class="war-check"><input type="checkbox" id="local-abilities" checked /><span>Habilidades Comandantes</span></label>
+                <label class="war-check"><input type="checkbox" id="local-combo" /><span>Captura en Cadena</span></label>
+                <label class="war-check"><input type="checkbox" id="local-curtain" checked /><span>Cortina de relevo entre turnos</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="setup-preview-card">
+            <div class="setup-preview-head">VISTA DEL CAMPO</div>
+            <div id="local-mini-board" class="squad-mini-board setup-mini-lg"></div>
+            <div id="local-board-info" class="setup-preview-info"></div>
+            <div class="terrain-legend">
+              <span class="t-dot t-hill">Colina +1</span>
+              <span class="t-dot t-fortress">Fortaleza</span>
+              <span class="t-dot t-hq">Mando ×2</span>
+              <span class="t-dot t-mine">Mina</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" data-close="modal-duel">Cancelar</button>
+          <button type="button" id="btn-local-start" class="accent-btn">Preparar Duelo Local</button>
+        </div>
+      </div>
+
+      <div id="duel-panel-online" class="duel-panel hidden">
+        <div id="online-status-bar" class="online-status-bar">
+          Crea una sala para obtener un código corto o introduce el código de tu rival.
+        </div>
+
+        <div class="online-grid">
+          <div class="online-box">
+            <h3>Crear Sala (Anfitrión)</h3>
+            <div class="setup-field">
+              <label for="online-board">Tablero</label>
+              <select id="online-board" class="war-select"></select>
+            </div>
+            <div class="setup-field">
+              <label>Modo de mazo</label>
+              <div class="segmented-group" id="online-deck">
+                <button type="button" data-val="free" class="seg-btn active">Libre</button>
+                <button type="button" data-val="draft" class="seg-btn">Draft</button>
+                <button type="button" data-val="mirror" class="seg-btn">Espejo</button>
+              </div>
+            </div>
+            <div class="toggle-grid compact-toggles">
+              <label class="war-check"><input type="checkbox" id="online-terrain" checked /><span>Terreno</span></label>
+              <label class="war-check"><input type="checkbox" id="online-abilities" checked /><span>Habilidades</span></label>
+              <label class="war-check"><input type="checkbox" id="online-combo" /><span>Cadena</span></label>
+              <label class="war-check"><input type="checkbox" id="online-fog" checked /><span>Manos ocultas</span></label>
+            </div>
+            <div class="online-room-code-row">
+              <button type="button" id="btn-online-create" class="accent-btn">Crear Sala Online</button>
+              <div id="online-code-pill" class="online-code-pill hidden">
+                <strong id="online-code-text">WAR-0000</strong>
+                <button type="button" id="btn-online-copy" class="small-btn">Copiar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="online-box">
+            <h3>Unirse a Sala</h3>
+            <p class="online-hint">Pide a tu rival su código (ej. <strong>WAR-4821</strong>) y conéctate al instante desde móvil o PC.</p>
+            <div class="online-join-row">
+              <input type="text" id="online-join-input" class="war-input" placeholder="WAR-4821" maxlength="10" autocomplete="off" />
+              <button type="button" id="btn-online-join" class="primary-btn">Unirse</button>
+            </div>
+            <div id="online-ready-box" class="online-ready-box hidden">
+              <div id="online-ready-summary" class="online-ready-summary"></div>
+              <button type="button" id="btn-online-pick" class="accent-btn">Elegir Escuadrón y Marcar Listo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-online-disconnect" class="secondary-btn">Cerrar Sala</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="js/units.js"></script>
   <script src="js/levels.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/ai.js"></script>
+  <script src="js/online.js"></script>
   <script src="js/game.js"></script>
 </body>
 </html>

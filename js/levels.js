@@ -5,17 +5,161 @@ window.Warstones = window.Warstones || {};
 
   const STARTER_CARDS = ['vikings', 'redcoats', 'markiv', 'sherman', 'blue_div', 'blackshirts'];
 
+  const TERRAIN_META = {
+    hill: {
+      id: 'hill',
+      label: 'Colina',
+      short: 'COLINA',
+      desc: '+1 pincho en los 4 bordes mientras se ocupe (puede subir un 4 a 5).',
+    },
+    fortress: {
+      id: 'fortress',
+      label: 'Fortaleza',
+      short: 'FORTALEZA',
+      desc: 'Otorga escudo de 1 uso que bloquea la primera captura.',
+    },
+    hq: {
+      id: 'hq',
+      label: 'Puesto de Mando',
+      short: 'MANDO ×2',
+      desc: 'Vale 2 puntos al final de la partida y decide desempates.',
+    },
+    mine: {
+      id: 'mine',
+      label: 'Mina',
+      short: 'MINA',
+      desc: 'Explota al pisarla: resta 1 pincho en los 4 lados (1 uso).',
+    },
+  };
+
   const BOARD_PRESETS = {
-    open3: { name: 'Campo Abierto 3×3', size: 3, handSize: 5, blocked: [] },
-    bunker3: { name: 'Búnkeres Cruzados 3×3', size: 3, handSize: 5, blocked: [[0, 0], [2, 2]] },
-    pass3: { name: 'Paso Estrecho 3×3', size: 3, handSize: 5, blocked: [[0, 2], [2, 0]] },
-    open4: { name: 'Frente con Búnker 4×4', size: 4, handSize: 8, blocked: [[1, 1]] },
-    bunker4: { name: 'Línea Fortificada 4×4', size: 4, handSize: 7, blocked: [[0, 3], [1, 1], [3, 0]] },
-    trench4: { name: 'Trincheras 4×4', size: 4, handSize: 7, blocked: [[1, 1], [1, 2], [2, 2]] },
-    bridge4: { name: 'Puente Fortificado 4×4', size: 4, handSize: 7, blocked: [[0, 1], [2, 3], [3, 1]] },
-    citadel5: { name: 'Ciudadela 5×5', size: 5, handSize: 11, blocked: [[1, 1], [1, 3], [3, 1], [3, 3]] },
-    cross5: { name: 'Bastión Central 5×5', size: 5, handSize: 11, blocked: [[0, 2], [2, 0], [2, 4], [4, 2]] },
-    titan5: { name: 'Teatro Supremo 5×5', size: 5, handSize: 11, blocked: [[1, 2], [2, 1], [2, 3], [3, 2]] },
+    open3: {
+      name: 'Campo Abierto 3×3',
+      size: 3,
+      handSize: 5,
+      blocked: [],
+      tacticalTiles: [
+        { r: 1, c: 1, type: 'hill' },
+        { r: 0, c: 2, type: 'fortress' },
+        { r: 2, c: 0, type: 'fortress' },
+      ],
+    },
+    bunker3: {
+      name: 'Búnkeres Cruzados 3×3',
+      size: 3,
+      handSize: 5,
+      blocked: [[0, 0], [2, 2]],
+      tacticalTiles: [
+        { r: 1, c: 1, type: 'hq' },
+        { r: 0, c: 2, type: 'hill' },
+        { r: 2, c: 0, type: 'mine' },
+      ],
+    },
+    pass3: {
+      name: 'Paso Estrecho 3×3',
+      size: 3,
+      handSize: 5,
+      blocked: [[0, 2], [2, 0]],
+      tacticalTiles: [
+        { r: 1, c: 1, type: 'fortress' },
+        { r: 0, c: 0, type: 'hill' },
+        { r: 2, c: 2, type: 'mine' },
+      ],
+    },
+    open4: {
+      name: 'Frente con Búnker 4×4',
+      size: 4,
+      handSize: 8,
+      blocked: [[1, 1]],
+      tacticalTiles: [
+        { r: 2, c: 2, type: 'hq' },
+        { r: 0, c: 3, type: 'hill' },
+        { r: 3, c: 0, type: 'fortress' },
+        { r: 1, c: 2, type: 'mine' },
+      ],
+    },
+    bunker4: {
+      name: 'Línea Fortificada 4×4',
+      size: 4,
+      handSize: 7,
+      blocked: [[0, 3], [1, 1], [3, 0]],
+      tacticalTiles: [
+        { r: 2, c: 2, type: 'fortress' },
+        { r: 1, c: 2, type: 'hill' },
+        { r: 2, c: 1, type: 'hq' },
+        { r: 0, c: 1, type: 'mine' },
+      ],
+    },
+    trench4: {
+      name: 'Trincheras 4×4',
+      size: 4,
+      handSize: 7,
+      blocked: [[1, 1], [1, 2], [2, 2]],
+      tacticalTiles: [
+        { r: 2, c: 1, type: 'hq' },
+        { r: 0, c: 2, type: 'mine' },
+        { r: 3, c: 1, type: 'mine' },
+        { r: 0, c: 0, type: 'fortress' },
+        { r: 3, c: 3, type: 'hill' },
+      ],
+    },
+    bridge4: {
+      name: 'Puente Fortificado 4×4',
+      size: 4,
+      handSize: 7,
+      blocked: [[0, 1], [2, 3], [3, 1]],
+      tacticalTiles: [
+        { r: 1, c: 2, type: 'hq' },
+        { r: 1, c: 1, type: 'fortress' },
+        { r: 2, c: 1, type: 'hill' },
+        { r: 2, c: 2, type: 'mine' },
+      ],
+    },
+    citadel5: {
+      name: 'Ciudadela 5×5',
+      size: 5,
+      handSize: 11,
+      blocked: [[1, 1], [1, 3], [3, 1], [3, 3]],
+      tacticalTiles: [
+        { r: 2, c: 2, type: 'hq' },
+        { r: 0, c: 2, type: 'hill' },
+        { r: 4, c: 2, type: 'hill' },
+        { r: 2, c: 0, type: 'fortress' },
+        { r: 2, c: 4, type: 'fortress' },
+        { r: 0, c: 4, type: 'mine' },
+        { r: 4, c: 0, type: 'mine' },
+      ],
+    },
+    cross5: {
+      name: 'Bastión Central 5×5',
+      size: 5,
+      handSize: 11,
+      blocked: [[0, 2], [2, 0], [2, 4], [4, 2]],
+      tacticalTiles: [
+        { r: 2, c: 2, type: 'hq' },
+        { r: 1, c: 1, type: 'hill' },
+        { r: 3, c: 3, type: 'hill' },
+        { r: 1, c: 3, type: 'fortress' },
+        { r: 3, c: 1, type: 'fortress' },
+        { r: 0, c: 0, type: 'mine' },
+        { r: 4, c: 4, type: 'mine' },
+      ],
+    },
+    titan5: {
+      name: 'Teatro Supremo 5×5',
+      size: 5,
+      handSize: 11,
+      blocked: [[1, 2], [2, 1], [2, 3], [3, 2]],
+      tacticalTiles: [
+        { r: 2, c: 2, type: 'hq' },
+        { r: 0, c: 2, type: 'fortress' },
+        { r: 4, c: 2, type: 'fortress' },
+        { r: 1, c: 1, type: 'hill' },
+        { r: 3, c: 3, type: 'hill' },
+        { r: 1, c: 3, type: 'mine' },
+        { r: 3, c: 1, type: 'mine' },
+      ],
+    },
   };
 
   const CHAPTERS = [
@@ -247,7 +391,27 @@ window.Warstones = window.Warstones || {};
     return lvl ? lvl.num : null;
   }
 
+  function getTerrainForLevel(lvl) {
+    if (!lvl || lvl.chapter === 1) return [];
+    const preset = BOARD_PRESETS[lvl.board];
+    if (!preset || !Array.isArray(preset.tacticalTiles)) return [];
+    // Introducción progresiva por capítulo:
+    // Cap. II: Colina y Fortaleza | Cap. III: + Minas | Cap. IV-VI: los 4 tipos
+    const allowed =
+      lvl.chapter === 2
+        ? new Set(['hill', 'fortress'])
+        : lvl.chapter === 3
+        ? new Set(['hill', 'fortress', 'mine'])
+        : new Set(['hill', 'fortress', 'hq', 'mine']);
+    return preset.tacticalTiles.filter((t) => allowed.has(t.type)).map((t) => ({ ...t }));
+  }
+
+  function hasAbilitiesForLevel(lvl) {
+    return Boolean(lvl && lvl.chapter >= 2);
+  }
+
   W.STARTER_CARDS = STARTER_CARDS;
+  W.TERRAIN_META = TERRAIN_META;
   W.BOARD_PRESETS = BOARD_PRESETS;
   W.CHAPTERS = CHAPTERS;
   W.LEVELS = LEVELS;
@@ -256,5 +420,7 @@ window.Warstones = window.Warstones || {};
   W.getRankForCleared = getRankForCleared;
   W.getUnlockLevelForUnit = getUnlockLevelForUnit;
   W.getMaxCommandersForLevel = getMaxCommandersForLevel;
+  W.getTerrainForLevel = getTerrainForLevel;
+  W.hasAbilitiesForLevel = hasAbilitiesForLevel;
   W.buildRecommendedHand = buildRecommendedHand;
 })(window.Warstones);
