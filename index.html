@@ -10,7 +10,7 @@
   <meta property="og:description" content="60 fichas históricas con fotos reales, 6 capítulos y 60 niveles de estrategia táctica." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="warroom-bg" aria-hidden="true">
@@ -105,14 +105,18 @@
             <span>DUELO 1V1</span>
           </button>
         </div>
-        <div class="start-sub-row">
+        <div class="start-sub-row start-sub-row-3">
           <button id="btn-menu-cards" class="menu-btn menu-btn-sub">
             <svg class="ui-ico" viewBox="0 0 20 20"><path d="M10 2L17 5v5c0 4.5-3 7.3-7 8.5C6 17.3 3 14.5 3 10V5l7-3z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1.8"/></svg>
             <span id="btn-menu-cards-label">CARTAS (6/60)</span>
           </button>
           <button id="btn-menu-tutorial" class="menu-btn menu-btn-sub">
-            <svg class="ui-ico" viewBox="0 0 20 20"><rect x="3" y="2.5" width="14" height="15" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/><line x1="6.5" y1="7" x2="13.5" y2="7" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="10.5" x2="13.5" y2="10.5" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="14" x2="10.5" y2="14" stroke="currentColor" stroke-width="1.6"/></svg>
+            <svg class="ui-ico" viewBox="0 0 20 20"><polygon points="6,4 16,10 6,16" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
             <span>TUTORIAL</span>
+          </button>
+          <button id="btn-menu-instructions" class="menu-btn menu-btn-sub">
+            <svg class="ui-ico" viewBox="0 0 20 20"><rect x="3" y="2.5" width="14" height="15" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/><line x1="6.5" y1="7" x2="13.5" y2="7" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="10.5" x2="13.5" y2="10.5" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="14" x2="10.5" y2="14" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>INSTRUCCIONES</span>
           </button>
         </div>
       </div>
@@ -161,9 +165,9 @@
           <svg class="ui-ico" viewBox="0 0 20 20"><path d="M10 2L17 5v5c0 4.5-3 7.3-7 8.5C6 17.3 3 14.5 3 10V5l7-3z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1.8"/></svg>
           <span id="nav-cards-label">Cartas</span>
         </button>
-        <button id="btn-rules" class="nav-btn" title="Tutorial y reglas">
+        <button id="btn-rules" class="nav-btn" title="Tutorial e instrucciones completas">
           <svg class="ui-ico" viewBox="0 0 20 20"><rect x="3" y="2.5" width="14" height="15" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/><line x1="6.5" y1="7" x2="13.5" y2="7" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="10.5" x2="13.5" y2="10.5" stroke="currentColor" stroke-width="1.6"/><line x1="6.5" y1="14" x2="10.5" y2="14" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span>Tutorial</span>
+          <span>Guía</span>
         </button>
         <button id="btn-sound" class="nav-btn icon-only" title="Activar o silenciar audio" aria-label="Sonido">
           <svg class="ui-ico" viewBox="0 0 20 20"><polygon points="3,7.5 7,7.5 11.5,3.8 11.5,16.2 7,12.5 3,12.5" fill="currentColor"/><path d="M14 6.5a4.8 4.8 0 010 7M16.2 4.2a8 8 0 010 11.6" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
@@ -388,33 +392,123 @@
   </div>
 
   <div id="modal-rules" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
-    <div class="modal-card plate-cut">
+    <div class="modal-card xl-card rules-modal-card plate-cut">
       <div class="modal-head">
         <div>
-          <h2 id="rules-title">TUTORIAL DE COMBATE</h2>
-          <p class="modal-desc">Reglas básicas para superar los 60 niveles de la campaña.</p>
+          <h2 id="rules-title">TUTORIAL E INSTRUCCIONES</h2>
+          <p class="modal-desc">Manual completo de combate: cómo jugar, qué hace cada casilla especial, las 20 habilidades de Figuras Históricas y todos los modos.</p>
         </div>
         <button class="close-btn" data-close="modal-rules" aria-label="Cerrar"><svg class="ui-ico-sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2"/></svg></button>
       </div>
 
-      <div class="tutorial-demo" id="tutorial-demo"></div>
+      <div class="rules-tabs" id="rules-tabs" role="tablist">
+        <button type="button" data-rtab="tutorial" class="rules-tab active" role="tab">1. Tutorial</button>
+        <button type="button" data-rtab="tiles" class="rules-tab" role="tab">2. Casillas y Terreno</button>
+        <button type="button" data-rtab="abilities" class="rules-tab" role="tab">3. Las 20 Habilidades</button>
+        <button type="button" data-rtab="modes" class="rules-tab" role="tab">4. Modos y Controles</button>
+      </div>
 
-      <div class="rules-content">
-        <div class="rule-item">
-          <h3>Pinchos de acero y captura</h3>
-          <p>Cada ficha muestra de 0 a 4 pinchos en cada lado. Colócala junto a una ficha rival: si tus pinchos superan a los suyos en el borde que se toca, la capturas para tu bando.</p>
+      <div class="rules-body">
+        <div id="rtab-tutorial" class="rules-panel">
+          <div class="tutorial-demo" id="tutorial-demo"></div>
+          <div class="rules-content">
+            <div class="rule-item">
+              <h3>Paso 1: Elige una ficha y colócala</h3>
+              <p>Pulsa una ficha de tu mano (o arrástrala) y colócala en cualquier casilla libre del tablero. Al pasar por encima en PC verás en verde las piezas rivales que capturarías.</p>
+            </div>
+            <div class="rule-item">
+              <h3>Paso 2: Pinchos de acero y captura en 3D</h3>
+              <p>Cada ficha muestra de 0 a 4 pinchos físicos en cada lado (Norte, Este, Sur, Oeste). Si tus pinchos superan a los del rival en el borde que se toca, la ficha rival gira en 3D y pasa a tu bando.</p>
+            </div>
+            <div class="rule-item">
+              <h3>Paso 3: Pinchos dorados, apagados y escudos</h3>
+              <p>Sin ensuciar la ficha con números: un <strong>pincho dorado brillante</strong> indica +1 por Colina o habilidad (puede llegar a 5 pinchos y vencer a un 4); un <strong>pincho apagado</strong> indica reducción por Mina o artillería; el <strong>blasón dorado</strong> en la esquina indica escudo activo.</p>
+            </div>
+            <div class="rule-item">
+              <h3>Paso 4: Cómo ganar la batalla</h3>
+              <p>La partida acaba cuando se llenan todas las casillas libres. Gana quien sume más puntos (cada ficha vale 1 punto, y 2 si ocupa un Puesto de Mando). Si hay empate, desempata quien controle más Puestos de Mando y después la suma total de pinchos.</p>
+            </div>
+          </div>
         </div>
-        <div class="rule-item">
-          <h3>Elección de mano y Figuras Históricas</h3>
-          <p>Antes de cada nivel eliges tu escuadrón entre tus cartas desbloqueadas. Solo puedes llevar 1 Figura Histórica por batalla en los niveles 1 a 15, y hasta 2 a partir del nivel 16.</p>
+
+        <div id="rtab-tiles" class="rules-panel hidden">
+          <div class="guide-cards-grid">
+            <div class="guide-card guide-hill">
+              <div class="guide-card-head">
+                <span class="guide-ico terrain-emblem-hill"><svg viewBox="0 0 28 28"><polygon points="3,22 14,6 25,22" fill="none" stroke="currentColor" stroke-width="2.1"/><polyline points="9,16 14,11 19,16" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+                <div><strong>COLINA (+1 PINCHO)</strong><small>Activa desde Capítulo II</small></div>
+              </div>
+              <p>Suma <strong>+1 pincho en los 4 lados</strong> mientras la ficha ocupe la casilla. Un lado de 4 sube a <strong>5 pinchos dorados</strong> y puede capturar lados de 4. Simón Bolívar suma +2 en Colina.</p>
+            </div>
+
+            <div class="guide-card guide-fortress">
+              <div class="guide-card-head">
+                <span class="guide-ico terrain-emblem-fortress"><svg viewBox="0 0 28 28"><path d="M14 3L23 6.6v6.8c0 5.4-3.7 9.1-9 10.8-5.3-1.7-9-5.4-9-10.8V6.6L14 3z" fill="none" stroke="currentColor" stroke-width="2.1"/></svg></span>
+                <div><strong>FORTALEZA (ESCUDO 1 USO)</strong><small>Activa desde Capítulo II</small></div>
+              </div>
+              <p>Otorga un <strong>escudo metálico de 1 uso</strong> al entrar. La primera vez que un rival fuese a capturar esa ficha, el escudo bloquea el golpe y se rompe. Saladino destruye escudos adyacentes antes de atacar.</p>
+            </div>
+
+            <div class="guide-card guide-mine">
+              <div class="guide-card-head">
+                <span class="guide-ico terrain-emblem-mine"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="2.1"/><line x1="14" y1="3" x2="14" y2="8" stroke="currentColor" stroke-width="2"/><line x1="14" y1="20" x2="14" y2="25" stroke="currentColor" stroke-width="2"/><line x1="3" y1="14" x2="8" y2="14" stroke="currentColor" stroke-width="2"/><line x1="20" y1="14" x2="25" y2="14" stroke="currentColor" stroke-width="2"/></svg></span>
+                <div><strong>MINA (-1 PINCHO)</strong><small>Activa desde Capítulo III</small></div>
+              </div>
+              <p>Trampa de 1 uso: explota al pisarla y reduce permanentemente en <strong>-1 todos los bordes</strong> de esa ficha (mín. 0); después la casilla queda normal. <strong>Blas de Lezo</strong> y <strong>Simón Bolívar</strong> la desactivan sin daño.</p>
+            </div>
+
+            <div class="guide-card guide-hq">
+              <div class="guide-card-head">
+                <span class="guide-ico terrain-emblem-hq"><svg viewBox="0 0 28 28"><polygon points="14,3 17.3,10 25,11 19.3,16.2 20.8,24 14,20.2 7.2,24 8.7,16.2 3,11 10.7,10" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+                <div><strong>PUESTO DE MANDO (×2 PUNTOS)</strong><small>Activo desde Capítulo IV</small></div>
+              </div>
+              <p>La ficha que controle esta casilla al final de la partida vale <strong>2 puntos</strong> en lugar de 1. Además, si hay empate en el marcador final, gana quien controle más Puestos de Mando.</p>
+            </div>
+          </div>
+
+          <div class="rules-content" style="margin-top:12px;">
+            <div class="rule-item">
+              <h3>Búnker (casilla bloqueada)</h3>
+              <p>No se puede colocar ninguna ficha encima. Úsalo como muro seguro para esconder tus lados sin pinchos (0) y proteger tus flancos.</p>
+            </div>
+            <div class="rule-item">
+              <h3>Modificadores de batalla</h3>
+              <p><strong>Captura en Cadena:</strong> cada ficha recién capturada ataca a su vez a las rivales adyacentes. <strong>Niebla de Guerra:</strong> oculta la mano del rival hasta que juega cada ficha (Sun Tzu la disipa). <strong>Jefe 3R:</strong> combate al Mejor de 3 rondas al final de cada capítulo (niveles 10, 20, 30, 40, 50 y 60).</p>
+            </div>
+          </div>
         </div>
-        <div class="rule-item">
-          <h3>Habilidades de Figuras Históricas y Terreno Táctico</h3>
-          <p>Desde el Capítulo II (y en Escaramuza y 1v1), las 20 Figuras Históricas activan su habilidad automática única y aparecen 4 casillas especiales: <strong>Colina</strong> (+1 pincho dorado, hasta 5), <strong>Fortaleza</strong> (escudo de 1 uso), <strong>Puesto de Mando</strong> (vale 2 puntos y desempata) y <strong>Mina</strong> (explota al pisarla y resta 1 pincho).</p>
+
+        <div id="rtab-abilities" class="rules-panel hidden">
+          <div class="abilities-intro-bar">
+            <p>Solo las <strong>20 Figuras Históricas</strong> tienen habilidad automática única (activas desde el Capítulo II, Escaramuza y 1v1). Máquinas y Unidades combaten solo con pinchos.</p>
+            <input type="search" id="guide-ability-search" class="war-input guide-search" placeholder="Filtrar comandante o habilidad..." />
+          </div>
+          <div id="guide-abilities-grid" class="guide-abilities-grid"></div>
         </div>
-        <div class="rule-item">
-          <h3>Campaña, Escaramuza y Duelo 1v1</h3>
-          <p>En Campaña superas 60 niveles y desbloqueas las 60 cartas. En <strong>Escaramuza vs IA</strong> y <strong>Duelo 1v1 (Local u Online por código)</strong> tienes las 60 cartas abiertas desde el inicio con modos Libre, Draft aleatorio o Espejo.</p>
+
+        <div id="rtab-modes" class="rules-panel hidden">
+          <div class="rules-content">
+            <div class="rule-item">
+              <h3>Campaña (6 capítulos, 60 niveles)</h3>
+              <p>Empiezas con 6 cartas y desbloqueas las 60 progresando de nivel en nivel. En los niveles 1 a 15 puedes llevar máximo <strong>1 Figura Histórica</strong>; a partir del nivel 16 hasta <strong>2 Figuras Históricas</strong>. El Capítulo I sirve para aprender reglas clásicas; desde el Capítulo II entran las habilidades y el terreno táctico.</p>
+            </div>
+            <div class="rule-item">
+              <h3>Selector de escuadrón dinámico</h3>
+              <p>Pulsa cualquier carta para añadirla o cambiarla en 1 clic (si ya tienes el tope de Figuras Históricas, pulsar otra sustituye a la anterior al instante). También puedes pulsar un hueco arriba para reemplazo dirigido, arrastrar cartas y ordenar por <strong>Fuerza, Norte, Este, Sur u Oeste</strong>.</p>
+            </div>
+            <div class="rule-item">
+              <h3>Escaramuza Libre vs IA</h3>
+              <p>Las <strong>60 cartas están abiertas</strong> desde el inicio. Elige tablero (3×3, 4×4 o 5×5), dificultad (Recluta, Veterano, General), reglas (Terreno, Habilidades, Cadena, Niebla) y tipo de mazo: <strong>Libre</strong>, <strong>Draft aleatorio</strong> o <strong>Espejo</strong>.</p>
+            </div>
+            <div class="rule-item">
+              <h3>Duelo 1v1 Local (Pasa y Juega)</h3>
+              <p>Dos jugadores en el mismo móvil o PC con las 60 cartas disponibles. Incluye <strong>cortina de relevo</strong> entre turnos para no ver la mano del rival (con botón para activar manos abiertas cuando quieras) y sube automáticamente la mano activa en móvil.</p>
+            </div>
+            <div class="rule-item">
+              <h3>Duelo 1v1 Online (Código de sala o enlace)</h3>
+              <p>El anfitrión pulsa <strong>Crear Sala Online</strong> y comparte el código corto (ej. <code>WAR-4821</code>) o el botón <strong>Copiar enlace</strong>. Al abrir el enlace, el rival se conecta automáticamente, ambos arman su mano en secreto y la batalla arranca al pulsar <strong>Listo</strong>.</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -667,11 +761,11 @@
     </div>
   </div>
 
-  <script src="js/units.js?v=3"></script>
-  <script src="js/levels.js?v=3"></script>
-  <script src="js/audio.js?v=3"></script>
-  <script src="js/ai.js?v=3"></script>
-  <script src="js/online.js?v=3"></script>
-  <script src="js/game.js?v=3"></script>
+  <script src="js/units.js?v=4"></script>
+  <script src="js/levels.js?v=4"></script>
+  <script src="js/audio.js?v=4"></script>
+  <script src="js/ai.js?v=4"></script>
+  <script src="js/online.js?v=4"></script>
+  <script src="js/game.js?v=4"></script>
 </body>
 </html>

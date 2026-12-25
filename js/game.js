@@ -293,6 +293,8 @@ window.Warstones = window.Warstones || {};
     dom.collectionDetail = byId('collection-detail');
     dom.btnFilterUnlocked = byId('btn-filter-unlocked');
     dom.modalRules = byId('modal-rules');
+    dom.guideAbilitiesGrid = byId('guide-abilities-grid');
+    dom.guideAbilitySearch = byId('guide-ability-search');
     dom.modalSquad = byId('modal-squad');
     dom.squadTitle = byId('squad-title');
     dom.squadSubtitle = byId('squad-subtitle');
@@ -2509,6 +2511,91 @@ window.Warstones = window.Warstones || {};
     dom.tutorialDemo.appendChild(rightWrap);
   }
 
+  function renderGuideAbilities(filterText) {
+    if (!dom.guideAbilitiesGrid) return;
+    const norm = (s) =>
+      String(s || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    const q = norm((filterText || '').trim());
+
+    const commanders = W.UNITS.filter((u) => u.category === 'commander' && u.ability).filter((u) => {
+      if (!q) return true;
+      return norm(`${u.name} ${u.role} ${u.era} ${u.ability.name} ${u.ability.summary}`).includes(q);
+    });
+
+    dom.guideAbilitiesGrid.innerHTML = '';
+    commanders.forEach((u) => {
+      const card = document.createElement('div');
+      card.className = 'guide-ability-card';
+      card.innerHTML = `
+        <img class="guide-ability-photo" src="${W.getUnitImage(u)}" alt="${u.name}" loading="lazy" />
+        <div class="guide-ability-info">
+          <div class="guide-ability-top">
+            <strong>${u.name}</strong>
+            <span>${u.role} (${u.era || ''})</span>
+          </div>
+          <div class="guide-ability-title">${u.ability.name}</div>
+          <p>${u.ability.summary}</p>
+        </div>
+      `;
+      dom.guideAbilitiesGrid.appendChild(card);
+    });
+
+    if (commanders.length === 0) {
+      dom.guideAbilitiesGrid.innerHTML = '<div class="inspector-empty">No se encontró ninguna Figura Histórica con ese filtro.</div>';
+    }
+  }
+
+  function openRulesModal(defaultTab) {
+    const tab = defaultTab || 'tutorial';
+    renderTutorialDemo();
+    renderGuideAbilities(dom.guideAbilitySearch ? dom.guideAbilitySearch.value : '');
+    document.querySelectorAll('#rules-tabs .rules-tab').forEach((b) => {
+      b.classList.toggle('active', b.dataset.rtab === tab);
+    });
+    ['tutorial', 'tiles', 'abilities', 'modes'].forEach((id) => {
+      const el = document.getElementById(`rtab-${id}`);
+      if (el) el.classList.toggle('hidden', id !== tab);
+    });
+    openModal('modal-rules');
+  }
+
+  function copyToClipboard(text, btnEl, doneLabel, origLabel) {
+    if (!text) return;
+    const finish = () => {
+      if (btnEl) {
+        btnEl.textContent = doneLabel;
+        setTimeout(() => {
+          btnEl.textContent = origLabel;
+        }, 1400);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(finish).catch(() => {
+        fallbackCopy(text);
+        finish();
+      });
+    } else {
+      fallbackCopy(text);
+      finish();
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+    } catch (_) {}
+    ta.remove();
+  }
+
   function bindSegmented(groupId, onChange) {
     document.querySelectorAll(`#${groupId} .seg-btn`).forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2535,8 +2622,11 @@ window.Warstones = window.Warstones || {};
     });
     document.getElementById('btn-menu-tutorial').addEventListener('click', () => {
       W.audio.playSelect();
-      renderTutorialDemo();
-      openModal('modal-rules');
+      openRulesModal('tutorial');
+    });
+    document.getElementById('btn-menu-instructions').addEventListener('click', () => {
+      W.audio.playSelect();
+      openRulesModal('tiles');
     });
     document.getElementById('btn-menu-cards').addEventListener('click', () => {
       W.audio.playSelect();
@@ -2558,9 +2648,26 @@ window.Warstones = window.Warstones || {};
     });
     document.getElementById('btn-rules').addEventListener('click', () => {
       W.audio.playSelect();
-      renderTutorialDemo();
-      openModal('modal-rules');
+      openRulesModal('tiles');
     });
+
+    document.querySelectorAll('#rules-tabs .rules-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        W.audio.playSelect();
+        const tab = btn.dataset.rtab;
+        document.querySelectorAll('#rules-tabs .rules-tab').forEach((b) => b.classList.toggle('active', b === btn));
+        ['tutorial', 'tiles', 'abilities', 'modes'].forEach((id) => {
+          const el = document.getElementById(`rtab-${id}`);
+          if (el) el.classList.toggle('hidden', id !== tab);
+        });
+      });
+    });
+
+    if (dom.guideAbilitySearch) {
+      dom.guideAbilitySearch.addEventListener('input', (e) => {
+        renderGuideAbilities(e.target.value);
+      });
+    }
 
     dom.btnSound.addEventListener('click', () => {
       const muted = W.audio.toggleMute();
@@ -2689,7 +2796,15 @@ window.Warstones = window.Warstones || {};
 
     dom.btnSquadCancel.addEventListener('click', () => {
       W.audio.playSelect();
-      closeAllModals();
+      if (squadState.context === 'online') {
+        openDuelModal('online');
+      } else if (squadState.context === 'local_p1' || squadState.context === 'local_p2') {
+        openDuelModal('local');
+      } else if (squadState.context === 'skirmish') {
+        openSkirmishModal();
+      } else {
+        closeAllModals();
+      }
     });
 
     dom.btnSquadDeploy.addEventListener('click', () => {
@@ -2856,28 +2971,21 @@ window.Warstones = window.Warstones || {};
     });
 
     dom.btnOnlineCopy.addEventListener('click', () => {
-      const code = dom.onlineCodeText.textContent;
-      if (navigator.clipboard && code) {
-        navigator.clipboard.writeText(code).catch(() => {});
-        dom.btnOnlineCopy.textContent = 'Copiado';
-        setTimeout(() => {
-          dom.btnOnlineCopy.textContent = 'Copiar código';
-        }, 1200);
-      }
+      copyToClipboard(dom.onlineCodeText.textContent, dom.btnOnlineCopy, 'Copiado', 'Copiar código');
     });
 
     if (dom.btnOnlineCopyLink) {
       dom.btnOnlineCopyLink.addEventListener('click', () => {
-        const url = W.online.getInviteUrl();
-        if (navigator.clipboard && url) {
-          navigator.clipboard.writeText(url).catch(() => {});
-          dom.btnOnlineCopyLink.textContent = 'Enlace copiado';
-          setTimeout(() => {
-            dom.btnOnlineCopyLink.textContent = 'Copiar enlace';
-          }, 1400);
-        }
+        copyToClipboard(W.online.getInviteUrl(), dom.btnOnlineCopyLink, 'Enlace copiado', 'Copiar enlace');
       });
     }
+
+    dom.onlineJoinInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        dom.btnOnlineJoin.click();
+      }
+    });
 
     dom.btnOnlineJoin.addEventListener('click', async () => {
       W.audio.playSelect();
