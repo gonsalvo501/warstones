@@ -78,7 +78,7 @@ window.Warstones = window.Warstones || {};
   ];
 
   const LEVELS = [
-    /* ================= CAPÍTULO I: ANTIGÜEDAD Y EDAD MEDIA (1–10) ================= */
+    // Capítulo I (1-10)
     { num: 1, chapter: 1, title: 'Desembarco en Lindisfarne', enemyName: 'Jarl Nórdico', board: 'open3', difficulty: 'recruit', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['vikings', 'redcoats', 'blue_div', 'blackshirts', 'markiv'], reward: 'samurai' },
     { num: 2, chapter: 1, title: 'Llanura de Sekigahara', enemyName: 'Daimio Shogun', board: 'open3', difficulty: 'recruit', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['samurai', 'vikings', 'redcoats', 'markiv', 'sherman'], reward: 'templars' },
     { num: 3, chapter: 1, title: 'Encomienda del Temple', enemyName: 'Maestre Templario', board: 'open3', difficulty: 'recruit', starter: 'random', combo: false, fog: false, rounds: 1, enemyPool: ['templars', 'samurai', 'vikings', 'redcoats', 'blue_div'], reward: 'joan' },
@@ -90,7 +90,7 @@ window.Warstones = window.Warstones || {};
     { num: 9, chapter: 1, title: 'Paso de las Termópilas', enemyName: 'Falange Espartana', board: 'pass3', difficulty: 'veteran', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['hannibal', 'spartans', 'roman_legion', 'templars', 'samurai'], reward: 'hannibal' },
     { num: 10, chapter: 1, title: 'JEFE: Batalla de Alesia', enemyName: 'Julio César', board: 'bunker3', difficulty: 'veteran', starter: 'player', combo: false, fog: false, rounds: 3, isBoss: true, enemyPool: ['caesar', 'roman_legion', 'spartans', 'templars', 'samurai', 'vikings', 'tercios'], reward: 'caesar' },
 
-    /* ================= CAPÍTULO II: IMPERIOS, VELAS Y PÓLVORA (11–20) ================= */
+    // Capítulo II (11-20)
     { num: 11, chapter: 2, title: 'Camino Español', enemyName: 'Maestre de Campo', board: 'open3', difficulty: 'veteran', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['tercios', 'redcoats', 'roman_legion', 'templars', 'samurai'], reward: 'tercios' },
     { num: 12, chapter: 2, title: 'El Escorial de los Mares', enemyName: 'Santísima Trinidad', board: 'bunker3', difficulty: 'veteran', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['santisima', 'tercios', 'redcoats', 'vikings', 'roman_legion'], reward: 'santisima' },
     { num: 13, chapter: 2, title: 'Defensa de Cartagena', enemyName: 'Almirante Blas de Lezo', board: 'pass3', difficulty: 'veteran', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['blasdelezo', 'santisima', 'tercios', 'redcoats', 'spartans'], reward: 'blasdelezo' },
@@ -102,7 +102,7 @@ window.Warstones = window.Warstones || {};
     { num: 19, chapter: 2, title: 'Líneas de Torres Vedras', enemyName: 'Duque de Wellington', board: 'trench4', difficulty: 'general', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['wellington', 'redcoats', 'oldguard', 'tercios', 'hussars', 'victory', 'spartans'], reward: 'wellington' },
     { num: 20, chapter: 2, title: 'JEFE: Batalla de Waterloo', enemyName: 'Napoleón Bonaparte', board: 'bunker4', difficulty: 'general', starter: 'player', combo: false, fog: false, rounds: 3, isBoss: true, enemyPool: ['napoleon', 'oldguard', 'hussars', 'tercios', 'santisima', 'spartans', 'roman_legion', 'redcoats', 'templars', 'samurai'], reward: 'napoleon' },
 
-    /* ================= CAPÍTULO III: LA GRAN GUERRA 1914–1918 (21–30) ================= */
+    // Capítulo III (21-30)
     { num: 21, chapter: 3, title: 'Hacienda de Camarón', enemyName: 'Legión Extranjera', board: 'bunker3', difficulty: 'veteran', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['foreign_legion', 'oldguard', 'redcoats', 'markiv', 'tercios'], reward: 'foreign_legion' },
     { num: 22, chapter: 3, title: 'Desfiladero del Himalaya', enemyName: 'Regimiento Gurkha', board: 'pass3', difficulty: 'veteran', starter: 'player', combo: false, fog: true, rounds: 1, enemyPool: ['gurkhas', 'foreign_legion', 'redcoats', 'samurai', 'spartans'], reward: 'gurkhas' },
     { num: 23, chapter: 3, title: 'Desembarco de Alhucemas', enemyName: 'Tercio de Extranjeros', board: 'open4', difficulty: 'veteran', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['spanish_legion', 'foreign_legion', 'gurkhas', 'tercios', 'markiv', 'redcoats', 'sherman', 'santisima'], reward: 'spanish_legion' },
@@ -114,7 +114,7 @@ window.Warstones = window.Warstones || {};
     { num: 29, chapter: 3, title: 'Escuadra Dreadnought', enemyName: 'HMS Dreadnought', board: 'bunker4', difficulty: 'general', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['dreadnought', 'redbaron', 'hood', 'bigbertha', 'foreign_legion', 'gurkhas', 'victory', 'oldguard'], reward: 'dreadnought' },
     { num: 30, chapter: 3, title: 'JEFE: Fortaleza de Osowiec', enemyName: 'Hombres Muertos', board: 'trench4', difficulty: 'general', starter: 'player', combo: true, fog: true, rounds: 3, isBoss: true, enemyPool: ['deadmen', 'dreadnought', 'redbaron', 'bigbertha', 'hood', 'foreign_legion', 'gurkhas', 'spanish_legion', 'oldguard'], reward: 'deadmen' },
 
-    /* ================= CAPÍTULO IV: BLITZKRIEG Y FRENTE EUROPEO (31–40) ================= */
+    // Capítulo IV (31-40)
     { num: 31, chapter: 4, title: 'Incursión en Scapa Flow', enemyName: 'Submarino U-47', board: 'pass3', difficulty: 'veteran', starter: 'player', combo: false, fog: true, rounds: 1, enemyPool: ['u47', 'dreadnought', 'hood', 'bigbertha', 'blue_div'], reward: 'u47' },
     { num: 32, chapter: 4, title: 'Cielos de 1937', enemyName: 'Legión Cóndor', board: 'open4', difficulty: 'veteran', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['condor', 'spanish_legion', 'blue_div', 'blackshirts', 'u47', 'redbaron', 'hood', 'markiv'], reward: 'condor' },
     { num: 33, chapter: 4, title: 'Fiordos de Noruega', enemyName: 'Acorazado Tirpitz', board: 'bunker4', difficulty: 'veteran', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['tirpitz', 'condor', 'u47', 'redbaron', 'hood', 'blue_div', 'blackshirts', 'dreadnought'], reward: 'tirpitz' },
@@ -126,7 +126,7 @@ window.Warstones = window.Warstones || {};
     { num: 39, chapter: 4, title: 'Guarida del Lobo', enemyName: 'Adolf Hitler', board: 'trench4', difficulty: 'general', starter: 'player', combo: false, fog: true, rounds: 1, enemyPool: ['hitler', 'waffenss', 'tirpitz', 'condor', 'u47', 'blackshirts', 't34'], reward: 'hitler' },
     { num: 40, chapter: 4, title: 'JEFE: Batalla de Kursk', enemyName: 'Panzer VI Tiger', board: 'bunker4', difficulty: 'general', starter: 'player', combo: true, fog: false, rounds: 3, isBoss: true, enemyPool: ['hitler', 'tiger', 'waffenss', 'tirpitz', 't34', 'deadmen', 'condor', 'u47', 'bigbertha', 'memphis_belle'], reward: 'tiger' },
 
-    /* ================= CAPÍTULO V: DESIERTO, PACÍFICO Y NORMANDÍA (41–50) ================= */
+    // Capítulo V (41-50)
     { num: 41, chapter: 5, title: 'Salto sobre Sainte-Mère', enemyName: '101.ª Aerotransportada', board: 'open4', difficulty: 'veteran', starter: 'player', combo: false, fog: true, rounds: 1, enemyPool: ['airborne101', 'sherman', 'memphis_belle', 'gurkhas', 'foreign_legion', 't34', 'redcoats', 'dreadnought'], reward: 'airborne101' },
     { num: 42, chapter: 5, title: 'Tobruk y Gazala', enemyName: 'Afrika Korps', board: 'bunker4', difficulty: 'general', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['afrikakorps', 'tiger', 'tirpitz', 'blackshirts', 'waffenss', 'u47', 'condor', 'blue_div'], reward: 'afrikakorps' },
     { num: 43, chapter: 5, title: 'Batalla de Midway', enemyName: 'IJN Akagi', board: 'bridge4', difficulty: 'general', starter: 'player', combo: true, fog: false, rounds: 1, enemyPool: ['akagi', 'hood', 'memphis_belle', 'dreadnought', 'samurai', 'u47', 'sherman'], reward: 'akagi' },
@@ -138,7 +138,7 @@ window.Warstones = window.Warstones || {};
     { num: 49, chapter: 5, title: 'Flota Combinada', enemyName: 'Isoroku Yamamoto', board: 'citadel5', difficulty: 'general', starter: 'player', combo: true, fog: false, rounds: 1, enemyPool: ['yamamoto', 'akagi', 'samurai', 'dreadnought', 'enterprise', 'memphis_belle', 'u47', 'santisima', 'redbaron', 'hood', 'tirpitz'], reward: 'yamamoto' },
     { num: 50, chapter: 5, title: 'JEFE: Operación Overlord', enemyName: 'Dwight D. Eisenhower', board: 'bunker4', difficulty: 'general', starter: 'player', combo: true, fog: false, rounds: 3, isBoss: true, enemyPool: ['eisenhower', 'enterprise', 'memphis_belle', 'airborne101', 'sherman', 'enola_gay', 'nightwitches', 't34', 'dreadnought', 'gurkhas'], reward: 'eisenhower' },
 
-    /* ================= CAPÍTULO VI: TITANES DE LA HISTORIA (51–60 · END-GAME) ================= */
+    // Capítulo VI (51-60)
     { num: 51, chapter: 6, title: 'Batalla de las Ardenas', enemyName: 'George S. Patton', board: 'citadel5', difficulty: 'general', starter: 'player', combo: false, fog: false, rounds: 1, enemyPool: ['patton', 'memphis_belle', 'sherman', 'airborne101', 'tiger', 't34', 'enola_gay', 'enterprise', 'waffenss', 'afrikakorps', 'hood'], reward: 'patton' },
     { num: 52, chapter: 6, title: 'Horda de la Estepa', enemyName: 'Gengis Kan', board: 'cross5', difficulty: 'general', starter: 'player', combo: true, fog: true, rounds: 1, enemyPool: ['genghis', 'hussars', 'samurai', 'spartans', 'vikings', 'tercios', 'roman_legion', 'templars', 'oldguard', 'santisima', 'deadmen'], reward: 'genghis' },
     { num: 53, chapter: 6, title: 'Batalla de Gaugamela', enemyName: 'Alejandro Magno', board: 'citadel5', difficulty: 'general', starter: 'player', combo: true, fog: false, rounds: 1, enemyPool: ['alexander', 'spartans', 'roman_legion', 'tercios', 'hussars', 'oldguard', 'templars', 'samurai', 'santisima', 'deadmen', 'gurkhas'], reward: 'alexander' },
@@ -175,93 +175,24 @@ window.Warstones = window.Warstones || {};
     const hand = [];
     let cmdCount = 0;
 
-    if (lvl.mandatoryLoot && validUnlocked.includes(lvl.mandatoryLoot)) {
-      const lootIsCmd = isCommanderId(lvl.mandatoryLoot);
-      if (!lootIsCmd || cmdCount < maxCmds) {
-        hand.push(lvl.mandatoryLoot);
-        if (lootIsCmd) cmdCount++;
-      }
-    }
-
     for (const cid of availCmds) {
       if (cmdCount >= maxCmds || hand.length >= handSize) break;
-      if (!hand.includes(cid)) {
-        hand.push(cid);
-        cmdCount++;
-      }
+      hand.push(cid);
+      cmdCount++;
     }
 
     for (const sid of availSups) {
       if (hand.length >= handSize) break;
-      if (!hand.includes(sid)) hand.push(sid);
+      hand.push(sid);
     }
 
     return hand;
   }
 
-  function buildAllPredeterminedHands() {
-    const unlockedSoFar = [...STARTER_CARDS];
-    let lastLootId = null;
-
-    LEVELS.forEach((lvl, idx) => {
+  function buildEnemyHands() {
+    LEVELS.forEach((lvl) => {
       const preset = BOARD_PRESETS[lvl.board];
       const handSize = preset.handSize;
-      const availCommanders = unlockedSoFar.filter(isCommanderId);
-      const availSupports = unlockedSoFar.filter((id) => !isCommanderId(id));
-
-      function unitPower(id) {
-        return W.getUnitPower(W.getUnitById(id));
-      }
-
-      // Ordena desbloqueadas por fuerza (desc) y recencia para que el jugador escale de verdad
-      const rankedCommanders = [...availCommanders].sort((a, b) => {
-        const dp = unitPower(b) - unitPower(a);
-        return dp !== 0 ? dp : unlockedSoFar.indexOf(b) - unlockedSoFar.indexOf(a);
-      });
-      const rankedSupports = [...availSupports].sort((a, b) => {
-        const dp = unitPower(b) - unitPower(a);
-        return dp !== 0 ? dp : unlockedSoFar.indexOf(b) - unlockedSoFar.indexOf(a);
-      });
-
-      function makePlayerHand(roundOffset) {
-        const hand = [];
-        let hasCommander = false;
-
-        if (lastLootId && unlockedSoFar.includes(lastLootId)) {
-          hand.push(lastLootId);
-          if (isCommanderId(lastLootId)) hasCommander = true;
-        }
-
-        if (!hasCommander && rankedCommanders.length > 0) {
-          const topCmds = rankedCommanders.slice(0, Math.min(rankedCommanders.length, 3));
-          hand.push(topCmds[(idx + roundOffset) % topCmds.length]);
-          hasCommander = true;
-        }
-
-        // Toma los apoyos más fuertes desbloqueados con ligera rotación entre la élite para variar cada nivel
-        const pool = rankedSupports.filter((id) => !hand.includes(id));
-        const eliteWindow = Math.min(pool.length, Math.max(handSize + 2, 10));
-        const elite = pool.slice(0, eliteWindow);
-        const coreCount = Math.min(elite.length, Math.max(2, Math.floor(handSize / 2)));
-        const core = elite.slice(0, coreCount);
-        const flex = elite.slice(coreCount);
-        const shift = flex.length > 0 ? (idx + roundOffset * 2) % flex.length : 0;
-        const rotatedFlex = flex.slice(shift).concat(flex.slice(0, shift));
-        const ordered = [...core, ...rotatedFlex, ...pool.slice(eliteWindow)];
-
-        for (const sid of ordered) {
-          if (hand.length >= handSize) break;
-          if (!hand.includes(sid)) hand.push(sid);
-        }
-
-        let fb = 0;
-        while (hand.length < handSize && rankedSupports.length > 0) {
-          hand.push(rankedSupports[fb % rankedSupports.length]);
-          fb++;
-        }
-
-        return hand;
-      }
 
       function makeEnemyHand(roundOffset) {
         const pool = lvl.enemyPool;
@@ -287,21 +218,12 @@ window.Warstones = window.Warstones || {};
         return hand;
       }
 
-      lvl.mandatoryLoot = lastLootId;
-      lvl.playerHand = makePlayerHand(0);
       lvl.enemyHand = makeEnemyHand(0);
-      lvl.playerRoundHands = lvl.rounds > 1 ? [makePlayerHand(0), makePlayerHand(1), makePlayerHand(2)] : [lvl.playerHand];
       lvl.enemyRoundHands = lvl.rounds > 1 ? [makeEnemyHand(0), makeEnemyHand(1), makeEnemyHand(2)] : [lvl.enemyHand];
-
-      // Registrar botín de este nivel para que esté disponible y sea OBLIGATORIO en el siguiente
-      if (lvl.reward && !unlockedSoFar.includes(lvl.reward)) {
-        unlockedSoFar.push(lvl.reward);
-        lastLootId = lvl.reward;
-      }
     });
   }
 
-  buildAllPredeterminedHands();
+  buildEnemyHands();
 
   function getLevel(num) {
     return LEVELS.find((l) => l.num === num) || LEVELS[0];

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WARSTONES — Campaña Histórica</title>
+  <title>WARSTONES: Campaña Histórica</title>
   <meta name="description" content="Juego de estrategia táctica histórica estilo Skystones con 60 fichas militares reales, 6 capítulos y 60 niveles." />
   <meta name="theme-color" content="#14161a" />
-  <meta property="og:title" content="WARSTONES — Campaña Histórica" />
+  <meta property="og:title" content="WARSTONES: Campaña Histórica" />
   <meta property="og:description" content="60 fichas históricas con fotos reales, 6 capítulos y 60 niveles de estrategia táctica." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
@@ -45,13 +45,6 @@
 
   <section id="start-screen" class="start-screen" aria-label="Menú principal de Warstones">
     <div class="start-console plate-cut">
-      <div class="modal-hazard"></div>
-      <div class="start-hazard-bot"></div>
-      <div class="plate-bolt tl"></div>
-      <div class="plate-bolt tr"></div>
-      <div class="plate-bolt bl"></div>
-      <div class="plate-bolt br"></div>
-
       <div class="start-emblem" aria-hidden="true">
         <svg viewBox="0 0 64 64">
           <defs>
@@ -116,11 +109,6 @@
 
   <div id="game-shell" class="app-shell hidden">
     <header class="topbar plate-cut">
-      <div class="plate-bolt tl"></div>
-      <div class="plate-bolt tr"></div>
-      <div class="plate-bolt bl"></div>
-      <div class="plate-bolt br"></div>
-
       <div class="brand">
         <div class="brand-emblem" aria-hidden="true">
           <svg viewBox="0 0 48 48">
@@ -200,7 +188,6 @@
           </div>
 
           <div id="turn-banner" class="turn-banner turn-player">
-            <span class="turn-pulse"></span>
             <span id="turn-text">TU TURNO</span>
           </div>
 
@@ -263,12 +250,6 @@
 
   <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
     <div class="modal-card result-card plate-cut">
-      <div class="modal-hazard"></div>
-      <div class="plate-bolt tl"></div>
-      <div class="plate-bolt tr"></div>
-      <div class="plate-bolt bl"></div>
-      <div class="plate-bolt br"></div>
-
       <div id="result-emblem" class="result-emblem">
         <svg viewBox="0 0 36 36"><polygon points="18,3 22,13 33,14 24.5,21 27,32 18,26 9,32 11.5,21 3,14 14,13" fill="currentColor"/></svg>
       </div>
@@ -304,22 +285,19 @@
 
   <div id="modal-levels" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="levels-title">
     <div class="modal-card xl-card plate-cut">
-      <div class="modal-hazard"></div>
-      <div class="plate-bolt tl"></div>
-      <div class="plate-bolt tr"></div>
       <div class="modal-head">
         <div>
           <h2 id="levels-title">MAPA DE OPERACIONES</h2>
           <p class="modal-desc">60 niveles en 6 capítulos. Antes de cada batalla eliges tu mano con las cartas desbloqueadas (máx. 1 Figura Histórica hasta el nivel 15, y 2 desde el nivel 16).</p>
         </div>
-        <button class="close-btn" data-close="modal-levels" aria-label="Cerrar">✕</button>
+        <button class="close-btn" data-close="modal-levels" aria-label="Cerrar"><svg class="ui-ico-sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2"/></svg></button>
       </div>
 
       <div class="levels-summary-bar">
         <div class="levels-progress-info">
           <span id="levels-rank-badge" class="rank-pill">RECLUTA</span>
           <span id="levels-cleared-text">0 / 60 niveles</span>
-          <span id="levels-stars-text">0 / 180 ★</span>
+          <span id="levels-stars-text">0 / 180 estrellas</span>
           <span id="levels-cards-text">6 / 60 cartas</span>
         </div>
         <button id="btn-continue-level" class="accent-btn">Jugar Nivel 1</button>
@@ -333,15 +311,12 @@
 
   <div id="modal-arsenal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="arsenal-title">
     <div class="modal-card xl-card plate-cut">
-      <div class="modal-hazard"></div>
-      <div class="plate-bolt tl"></div>
-      <div class="plate-bolt tr"></div>
       <div class="modal-head">
         <div>
           <h2 id="arsenal-title">CARTAS DEL JUEGO</h2>
           <p class="modal-desc">Colección completa de las 60 cartas históricas. Al superar niveles desbloqueas nuevas cartas para elegirlas en tu escuadrón.</p>
         </div>
-        <button class="close-btn" data-close="modal-arsenal" aria-label="Cerrar">✕</button>
+        <button class="close-btn" data-close="modal-arsenal" aria-label="Cerrar"><svg class="ui-ico-sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2"/></svg></button>
       </div>
 
       <div class="arsenal-toolbar">
@@ -375,15 +350,12 @@
 
   <div id="modal-rules" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
     <div class="modal-card plate-cut">
-      <div class="modal-hazard"></div>
-      <div class="plate-bolt tl"></div>
-      <div class="plate-bolt tr"></div>
       <div class="modal-head">
         <div>
           <h2 id="rules-title">TUTORIAL DE COMBATE</h2>
           <p class="modal-desc">Reglas básicas para superar los 60 niveles de la campaña.</p>
         </div>
-        <button class="close-btn" data-close="modal-rules" aria-label="Cerrar">✕</button>
+        <button class="close-btn" data-close="modal-rules" aria-label="Cerrar"><svg class="ui-ico-sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2"/></svg></button>
       </div>
 
       <div class="tutorial-demo" id="tutorial-demo"></div>
@@ -415,22 +387,19 @@
 
   <div id="modal-squad" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="squad-title">
     <div class="modal-card xl-card plate-cut">
-      <div class="modal-hazard"></div>
-      <div class="plate-bolt tl"></div>
-      <div class="plate-bolt tr"></div>
       <div class="modal-head">
         <div>
           <h2 id="squad-title">SELECCIÓN DE ESCUADRÓN</h2>
           <p class="modal-desc" id="squad-subtitle">Elige las fichas desbloqueadas para este nivel.</p>
         </div>
-        <button class="close-btn" data-close="modal-squad" aria-label="Cerrar">✕</button>
+        <button class="close-btn" data-close="modal-squad" aria-label="Cerrar"><svg class="ui-ico-sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2"/></svg></button>
       </div>
 
       <div class="squad-status-bar">
         <div class="squad-counters">
           <span class="squad-pill" id="squad-count-pill">Mano: <strong>0 / 5</strong></span>
           <span class="squad-pill cmd-pill" id="squad-cmd-pill">Figuras Históricas: <strong>0 / 1</strong></span>
-          <span class="squad-pill enemy-pill" id="squad-level-pill">3×3 · Recluta</span>
+          <span class="squad-pill enemy-pill" id="squad-level-pill">3×3 (IA Recluta)</span>
         </div>
         <div class="squad-quick-actions">
           <button type="button" id="btn-squad-auto" class="small-btn">Auto-rellenar</button>

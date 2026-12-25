@@ -3,7 +3,7 @@ window.Warstones = window.Warstones || {};
 (function (W) {
   'use strict';
 
-  // edges: [Norte (top), Este (right), Sur (bottom), Oeste (left)] — valores de 0 a 4 pinchos
+  // edges: [Norte, Este, Sur, Oeste], valores de 0 a 4 pinchos
   const UNITS = [
     
     {
@@ -54,7 +54,7 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [4, 3, 3, 3],
-      desc: 'Estratega cartaginés que tuvo en jaque a Roma durante 15 años en Italia; su cerco de Cannas sigue siendo paradigma táctico.',
+      desc: 'Estratega cartaginés que tuvo en jaque a Roma durante 15 años en Italia tras cruzar los Alpes y cercar a las legiones en Cannas.',
     },
     {
       id: 'blasdelezo',
@@ -84,7 +84,7 @@ window.Warstones = window.Warstones || {};
       category: 'commander',
       rarity: 'legendary',
       edges: [4, 4, 0, 4],
-      desc: 'General y pensador militar chino, autor de «El arte de la guerra», doctrina estratégica de referencia universal.',
+      desc: 'General y tratadista chino, autor de «El arte de la guerra», manual de estrategia estudiado durante siglos.',
     },
     {
       id: 'franco',
@@ -212,7 +212,7 @@ window.Warstones = window.Warstones || {};
       id: 'bismarck',
       name: 'Bismarck',
       role: 'Acorazado',
-      era: '1940 · II GM',
+      era: '1940 (II GM)',
       category: 'machine',
       rarity: 'legendary',
       edges: [2, 4, 2, 1],
@@ -222,7 +222,7 @@ window.Warstones = window.Warstones || {};
       id: 'tiger',
       name: 'Panzer VI Tiger',
       role: 'Carro Pesado',
-      era: '1942 · II GM',
+      era: '1942 (II GM)',
       category: 'machine',
       rarity: 'epic',
       edges: [4, 2, 0, 2],
@@ -232,7 +232,7 @@ window.Warstones = window.Warstones || {};
       id: 'dreadnought',
       name: 'HMS Dreadnought',
       role: 'Acorazado',
-      era: '1906 · I GM',
+      era: '1906 (I GM)',
       category: 'machine',
       rarity: 'rare',
       edges: [2, 2, 2, 1],
@@ -242,7 +242,7 @@ window.Warstones = window.Warstones || {};
       id: 'yamato',
       name: 'Acorazado Yamato',
       role: 'Superacorazado',
-      era: '1941 · II GM',
+      era: '1941 (II GM)',
       category: 'machine',
       rarity: 'epic',
       edges: [3, 3, 1, 1],
@@ -252,7 +252,7 @@ window.Warstones = window.Warstones || {};
       id: 'memphis_belle',
       name: 'Memphis Belle',
       role: 'B-17F',
-      era: '1943 · II GM',
+      era: '1943 (II GM)',
       category: 'machine',
       rarity: 'rare',
       edges: [2, 2, 1, 1],
@@ -262,7 +262,7 @@ window.Warstones = window.Warstones || {};
       id: 't34',
       name: 'Tanque T-34',
       role: 'Carro Medio',
-      era: '1940 · II GM',
+      era: '1940 (II GM)',
       category: 'machine',
       rarity: 'rare',
       edges: [4, 2, 0, 1],
@@ -272,7 +272,7 @@ window.Warstones = window.Warstones || {};
       id: 'redbaron',
       name: 'Fokker 425/17',
       role: 'Barón Rojo',
-      era: '1917 · I GM',
+      era: '1917 (I GM)',
       category: 'machine',
       rarity: 'rare',
       edges: [3, 1, 1, 1],
@@ -282,7 +282,7 @@ window.Warstones = window.Warstones || {};
       id: 'hood',
       name: 'HMS Hood',
       role: 'Crucero Batalla',
-      era: '1920 · Royal Navy',
+      era: '1920 (Royal Navy)',
       category: 'machine',
       rarity: 'rare',
       edges: [3, 2, 1, 1],
@@ -292,7 +292,7 @@ window.Warstones = window.Warstones || {};
       id: 'bigbertha',
       name: 'Gran Berta',
       role: 'Obús 420 mm',
-      era: '1914 · I GM',
+      era: '1914 (I GM)',
       category: 'machine',
       rarity: 'common',
       edges: [4, 1, 0, 0],
@@ -302,7 +302,7 @@ window.Warstones = window.Warstones || {};
       id: 'u47',
       name: 'Submarino U-47',
       role: 'Tipo VIIB',
-      era: '1939 · II GM',
+      era: '1939 (II GM)',
       category: 'machine',
       rarity: 'rare',
       edges: [0, 3, 2, 1],
@@ -312,7 +312,7 @@ window.Warstones = window.Warstones || {};
       id: 'gustav',
       name: 'Schwerer Gustav',
       role: 'Cañón 800 mm',
-      era: '1941 · II GM',
+      era: '1941 (II GM)',
       category: 'machine',
       rarity: 'rare',
       edges: [4, 3, 0, 0],
@@ -322,27 +322,27 @@ window.Warstones = window.Warstones || {};
       id: 'enola_gay',
       name: 'Enola Gay',
       role: 'B-29 Superfort.',
-      era: '1945 · II GM',
+      era: '1945 (II GM)',
       category: 'machine',
       rarity: 'epic',
       edges: [3, 3, 2, 0],
-      desc: 'El bombardero estratégico B-29 más famoso de la historia militar, símbolo del alcance y poder aéreo decisivo de 1945.',
+      desc: 'Bombardero estratégico B-29 que operó desde Tinian en 1945 en el ataque aéreo decisivo sobre Japón.',
     },
     {
       id: 'victory',
       name: 'HMS Victory',
       role: 'Navío 104 cañ.',
-      era: '1765 · Trafalgar',
+      era: '1765 (Trafalgar)',
       category: 'machine',
       rarity: 'rare',
       edges: [3, 2, 2, 0],
-      desc: 'Buque insignia de Horatio Nelson en Trafalgar, navío de línea de primera clase con 104 cañones e icono de la guerra a vela.',
+      desc: 'Buque insignia de Horatio Nelson en Trafalgar, navío de línea de primera clase armado con 104 cañones.',
     },
     {
       id: 'sherman',
       name: 'M4 Sherman',
       role: 'Carro Medio',
-      era: '1942 · II GM',
+      era: '1942 (II GM)',
       category: 'machine',
       rarity: 'common',
       edges: [2, 2, 2, 0],
@@ -352,7 +352,7 @@ window.Warstones = window.Warstones || {};
       id: 'akagi',
       name: 'IJN Akagi',
       role: 'Portaaviones',
-      era: '1927 · II GM',
+      era: '1927 (II GM)',
       category: 'machine',
       rarity: 'rare',
       edges: [3, 3, 1, 0],
@@ -362,7 +362,7 @@ window.Warstones = window.Warstones || {};
       id: 'iowa',
       name: 'USS Iowa',
       role: 'Acorazado',
-      era: '1943 · II GM',
+      era: '1943 (II GM)',
       category: 'machine',
       rarity: 'epic',
       edges: [4, 2, 1, 1],
@@ -372,7 +372,7 @@ window.Warstones = window.Warstones || {};
       id: 'enterprise',
       name: 'USS Enterprise',
       role: 'Portaaviones CV-6',
-      era: '1938 · II GM',
+      era: '1938 (II GM)',
       category: 'machine',
       rarity: 'epic',
       edges: [3, 2, 2, 1],
@@ -382,7 +382,7 @@ window.Warstones = window.Warstones || {};
       id: 'markiv',
       name: 'Tanque Mark IV',
       role: 'Carro I GM',
-      era: '1917 · I GM',
+      era: '1917 (I GM)',
       category: 'machine',
       rarity: 'common',
       edges: [2, 1, 1, 1],
@@ -392,7 +392,7 @@ window.Warstones = window.Warstones || {};
       id: 'tirpitz',
       name: 'Tirpitz',
       role: 'Acorazado',
-      era: '1941 · II GM',
+      era: '1941 (II GM)',
       category: 'machine',
       rarity: 'epic',
       edges: [2, 2, 2, 2],
@@ -402,7 +402,7 @@ window.Warstones = window.Warstones || {};
       id: 'santisima',
       name: 'Santísima Trinidad',
       role: 'Navío 140 cañ.',
-      era: '1769 · España',
+      era: '1769 (España)',
       category: 'machine',
       rarity: 'rare',
       edges: [1, 4, 1, 1],
@@ -414,7 +414,7 @@ window.Warstones = window.Warstones || {};
       id: 'deadmen',
       name: 'Hombres Muertos',
       role: 'Osowiec 1915',
-      era: '1915 · I GM',
+      era: '1915 (I GM)',
       category: 'regiment',
       rarity: 'rare',
       edges: [2, 1, 1, 1],
@@ -504,7 +504,7 @@ window.Warstones = window.Warstones || {};
       id: 'airborne101',
       name: '101.ª Aerotrans.',
       role: 'Paracaidistas',
-      era: '1944 · II GM',
+      era: '1944 (II GM)',
       category: 'regiment',
       rarity: 'epic',
       edges: [2, 2, 3, 0],
@@ -518,7 +518,7 @@ window.Warstones = window.Warstones || {};
       category: 'regiment',
       rarity: 'epic',
       edges: [3, 2, 2, 1],
-      desc: 'La maquinaria militar más disciplinada y temida del mundo clásico, base de la hegemonía mediterránea de Roma.',
+      desc: 'Infantería pesada de Roma que impuso su disciplina táctica y el sistema de manípulos en todo el Mediterráneo.',
     },
     {
       id: 'samurai',
@@ -632,9 +632,6 @@ window.Warstones = window.Warstones || {};
     return unit.id === 'bolivar' ? 'assets/units/bolivar.png' : `assets/units/${unit.id}.jpg`;
   }
 
-  /**
-   * Genera los pinchos metálicos direccionales estilo Skystones en un borde (0..4)
-   */
   function renderSpikes(count, side) {
     if (!count || count <= 0) return '';
     let html = `<div class="spikes spikes-${side} count-${count}">`;
@@ -645,9 +642,6 @@ window.Warstones = window.Warstones || {};
     return html;
   }
 
-  /**
-   * Construye el elemento DOM completo de una Warstone histórica con foto real y solo pinchos
-   */
   function createStoneElement(unit, owner, opts) {
     opts = opts || {};
     const cat = unit.category || 'regiment';
@@ -660,7 +654,7 @@ window.Warstones = window.Warstones || {};
 
     const [top, right, bottom, left] = unit.edges;
     const imgSrc = getUnitImage(unit);
-    el.title = `${unit.name} — ${unit.role}${unit.era ? ' (' + unit.era + ')' : ''}`;
+    el.title = `${unit.name} (${unit.role}${unit.era ? ', ' + unit.era : ''})`;
 
     el.innerHTML = `
       ${renderSpikes(top, 'top')}
@@ -681,15 +675,12 @@ window.Warstones = window.Warstones || {};
     return el;
   }
 
-  /**
-   * Construye el reverso oculto de una ficha enemiga (para niveles con Niebla de Guerra)
-   */
   function createCardBackElement(owner, opts) {
     opts = opts || {};
     const el = document.createElement('div');
     el.className = `warstone owner-${owner || 'enemy'} card-hidden`;
     if (opts.compact) el.classList.add('compact');
-    el.title = 'Niebla de Guerra — Unidad enemiga clasificada hasta su despliegue';
+    el.title = 'Niebla de Guerra: unidad enemiga oculta hasta su despliegue';
     el.innerHTML = `
       <div class="stone-frame">
         <div class="stone-inner card-back-inner">

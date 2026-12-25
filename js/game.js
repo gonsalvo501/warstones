@@ -6,11 +6,12 @@ window.Warstones = window.Warstones || {};
   const STORAGE_KEY = 'warstones_campaign_v3';
 
   const SVG_ICONS = {
-    star: '<svg viewBox="0 0 36 36"><polygon points="18,3 22,13 33,14 24.5,21 27,32 18,26 9,32 11.5,21 3,14 14,13" fill="currentColor"/></svg>',
-    cross: '<svg viewBox="0 0 36 36"><path d="M9 9L27 27M27 9L9 27" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg>',
-    draw: '<svg viewBox="0 0 36 36"><line x1="8" y1="13" x2="28" y2="13" stroke="currentColor" stroke-width="4"/><line x1="8" y1="23" x2="28" y2="23" stroke="currentColor" stroke-width="4"/></svg>',
-    soundOn: '<svg class="ui-ico" viewBox="0 0 20 20"><polygon points="3,7.5 7,7.5 11.5,3.8 11.5,16.2 7,12.5 3,12.5" fill="currentColor"/><path d="M14 6.5a4.8 4.8 0 010 7M16.2 4.2a8 8 0 010 11.6" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>',
-    soundOff: '<svg class="ui-ico" viewBox="0 0 20 20"><polygon points="3,7.5 7,7.5 11.5,3.8 11.5,16.2 7,12.5 3,12.5" fill="currentColor"/><path d="M14 7l4 6M18 7l-4 6" stroke="currentColor" stroke-width="1.8"/></svg>',
+    star: '<svg viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,3 22,13 33,14 24.5,21 27,32 18,26 9,32 11.5,21 3,14 14,13" fill="currentColor"/></svg>',
+    starSm: '<svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,1.8 12.5,7.2 18.4,7.9 14,12 15.1,17.8 10,14.9 4.9,17.8 6,12 1.6,7.9 7.5,7.2" fill="currentColor"/></svg>',
+    cross: '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M9 9L27 27M27 9L9 27" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg>',
+    draw: '<svg viewBox="0 0 36 36" aria-hidden="true"><line x1="8" y1="13" x2="28" y2="13" stroke="currentColor" stroke-width="4"/><line x1="8" y1="23" x2="28" y2="23" stroke="currentColor" stroke-width="4"/></svg>',
+    soundOn: '<svg class="ui-ico" viewBox="0 0 20 20" aria-hidden="true"><polygon points="3,7.5 7,7.5 11.5,3.8 11.5,16.2 7,12.5 3,12.5" fill="currentColor"/><path d="M14 6.5a4.8 4.8 0 010 7M16.2 4.2a8 8 0 010 11.6" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>',
+    soundOff: '<svg class="ui-ico" viewBox="0 0 20 20" aria-hidden="true"><polygon points="3,7.5 7,7.5 11.5,3.8 11.5,16.2 7,12.5 3,12.5" fill="currentColor"/><path d="M14 7l4 6M18 7l-4 6" stroke="currentColor" stroke-width="1.8"/></svg>',
   };
 
   const TACTICAL_TIPS = [
@@ -222,7 +223,7 @@ window.Warstones = window.Warstones || {};
     const bossEnemyWins = keepBossSeries ? state.bossEnemyWins : 0;
     const totalDiff = keepBossSeries ? state.totalDiff : 0;
 
-    const rIdx = (roundNum - 1) % lvl.playerRoundHands.length;
+    const rIdx = (roundNum - 1) % lvl.enemyRoundHands.length;
     const chosenIds =
       Array.isArray(customHandIds) && customHandIds.length === preset.handSize
         ? [...customHandIds]
@@ -231,7 +232,7 @@ window.Warstones = window.Warstones || {};
         : W.buildRecommendedHand(lvl.num, saveData.unlocked);
 
     const playerHand = chosenIds.map((id) => W.getUnitById(id));
-    const enemyHand = lvl.enemyRoundHands[rIdx % lvl.enemyRoundHands.length].map((id) => W.getUnitById(id));
+    const enemyHand = lvl.enemyRoundHands[rIdx].map((id) => W.getUnitById(id));
 
     let firstTurn = lvl.starter || 'player';
     if (lvl.rounds > 1) {
@@ -318,7 +319,7 @@ window.Warstones = window.Warstones || {};
 
     const tags = [];
     if (lvl.isBoss) {
-      tags.push(`<span class="mod-tag mod-boss">JEFE · RONDAS ${state.bossPlayerWins}-${state.bossEnemyWins}</span>`);
+      tags.push(`<span class="mod-tag mod-boss">JEFE (RONDAS ${state.bossPlayerWins}-${state.bossEnemyWins})</span>`);
     }
     if (lvl.combo) tags.push('<span class="mod-tag mod-combo">CADENA</span>');
     if (lvl.fog) tags.push('<span class="mod-tag mod-fog">NIEBLA DE GUERRA</span>');
@@ -795,7 +796,7 @@ window.Warstones = window.Warstones || {};
   function renderStarRow(count) {
     let html = '';
     for (let i = 1; i <= 3; i++) {
-      html += `<span class="star-ico ${i <= count ? 'lit' : ''}">★</span>`;
+      html += `<span class="star-ico ${i <= count ? 'lit' : ''}">${SVG_ICONS.starSm}</span>`;
     }
     return html;
   }
@@ -938,7 +939,7 @@ window.Warstones = window.Warstones || {};
     const stats = getProgressStats();
     dom.levelsRankBadge.textContent = stats.rank.toUpperCase();
     dom.levelsClearedText.textContent = `${stats.clearedLevels} / ${W.LEVELS.length} niveles`;
-    dom.levelsStarsText.textContent = `${stats.totalStars} / ${W.LEVELS.length * 3} ★`;
+    dom.levelsStarsText.textContent = `${stats.totalStars} / ${W.LEVELS.length * 3} estrellas`;
     dom.levelsCardsText.textContent = `${stats.unlockedCount} / ${W.UNITS.length} cartas`;
     dom.btnContinueLevel.textContent =
       stats.clearedLevels >= W.LEVELS.length ? 'Rejugar Nivel 60' : `Jugar Nivel ${stats.nextLevel}`;
@@ -1072,7 +1073,7 @@ window.Warstones = window.Warstones || {};
     const isHandFull = selected.length >= handSize;
     const isCmdCap = cmdCount >= maxCmds;
 
-    dom.squadTitle.textContent = `NIVEL ${String(lvl.num).padStart(2, '0')} · ${lvl.title.toUpperCase()}`;
+    dom.squadTitle.textContent = `NIVEL ${String(lvl.num).padStart(2, '0')}: ${lvl.title.toUpperCase()}`;
     dom.squadSubtitle.textContent =
       `Rival: ${lvl.enemyName}. Elige ${handSize} fichas entre tus cartas desbloqueadas (máximo ${maxCmds} ${
         maxCmds === 1 ? 'Figura Histórica' : 'Figuras Históricas'
@@ -1084,7 +1085,7 @@ window.Warstones = window.Warstones || {};
     dom.squadCmdPill.innerHTML = `Figuras Históricas: <strong>${cmdCount} / ${maxCmds}</strong>`;
     dom.squadCmdPill.classList.toggle('at-cap', isCmdCap);
 
-    dom.squadLevelPill.textContent = `${preset.name} · IA ${diffLabel}${lvl.isBoss ? ' · JEFE 3R' : ''}`;
+    dom.squadLevelPill.textContent = `${preset.name}, IA ${diffLabel}${lvl.isBoss ? ' (Jefe 3 rondas)' : ''}`;
 
     dom.squadSelectedStrip.innerHTML = '';
     for (let i = 0; i < handSize; i++) {
